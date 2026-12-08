@@ -729,10 +729,24 @@ export const sanconfig = {
         const { customisation } = sanconfig.create()
         const defaultkeys = Object.keys(customisation[type]).filter(key => key !== "usertheme" && !settingslvlkeys.includes(key as keyof Customisation))
 
+        // Prevents re-validating missing filepaths in "set" userthemes on every launch
+        if (type === "plat") {
+            const defaultset = customisation.set.usertheme[0].customisation as Customisation
+            const defaultsetkeys = Object.keys(defaultset).filter(key => key !== "usertheme" && !settingslvlkeys.includes(key as keyof Customisation))
+            const userthemes = (config.get("customisation.plat.usertheme") ?? []) as UserTheme[]
+
+            for (const [i,theme] of userthemes.entries()) {
+                if (!theme.set) continue
+                await sanconfig.validateconfigkeys(Object.keys(theme.set),defaultsetkeys,defaultset,`plat.usertheme.${i}.set`)
+            }
+        }
+
         // Link the default "set" customisation to any "plat" Theme saved before "set" `NotifyType` existed
         sanhelper.plattype(type) && await sanconfig.linkset(config,customisation.set.usertheme[0].customisation as Customisation)
 
         userthemes.forEach((theme,i) => {
+            if (type === "set") return // "set" validation already handled by `sanconfig.linkset()` above
+
             const userthemecustomicons = theme.customisation!.customicons
             const userthemeiconkeys = Object.keys(userthemecustomicons)
 

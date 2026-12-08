@@ -704,7 +704,16 @@ export const sanhelper = {
                         ["plat",2]
                     ])
 
-                    if ((i - 1) !== typemap.get(type)!) return elem.setAttribute("novalue","")
+                    const basetype = sanhelper.basetype(type)
+                    const rarityindex = typemap.get(basetype)
+
+                    if (rarityindex === undefined) {
+                        const { log } = await import("./log")
+                        log.write("WARN",`No Trophy Mode rarity found for type "${type}" (basetype: "${basetype}" | elem: "${elem.id}")`)
+                        return elem.setAttribute("novalue","")
+                    }
+
+                    if ((i - 1) !== rarityindex) return elem.setAttribute("novalue","")
                 }
 
                 if (((type === "main" || type === "semi") && (i - 1) > 1) || ((type !== "main" && type !== "semi") && (i - 1) < 2)) return elem.setAttribute("novalue","")
@@ -1538,13 +1547,22 @@ export const sanhelper = {
 
         return sanhelper_rs.removeAutostartRegKeys(version)
     },
-    resolvevars: (text: string,notify: Notify) => {
+    // "set"/"plat" notifications have no achievement title/description, so their `title`/`desc` are the translated strings
+    getnotifytext: async (notify: Notify): Promise<{ title: string, desc: string }> => {
+        switch (notify.type) {
+            case "set": return { title: notify.setname || notify.name, desc: await language.get("setcomplete") as string }
+            case "plat": return { title: await language.get("gamecomplete") as string, desc: await language.get("gamecompletedesc") as string }
+            default: return { title: notify.name, desc: notify.desc }
+        }
+    },
+    resolvevars: async (text: string,notify: Notify) => {
         const isplat = sanhelper.plattype(notify.type)
+        const { title, desc } = await sanhelper.getnotifytext(notify)
 
         const vars: Record<string,string> = {
             game: notify.gamename ?? "Game Title",
-            title: notify.name,
-            desc: notify.desc,
+            title,
+            desc,
             percent: `${isplat ? "100" : Math.max(parseFloat(notify.percent.toFixed(1)),0.1)}%`,
             emulator: notify.emu ?? "Emulator",
             total: `${notify.achnum?.unlocked ?? (isplat ? 10 : 1)}/${notify.achnum?.total ?? 10}`,

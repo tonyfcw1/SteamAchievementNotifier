@@ -1089,7 +1089,8 @@ export const listeners = {
 
         const buildnotify = async (notify: Notify): Promise<BuildNotifyInfo> => {
             const config = sanconfig.get()
-            const { id, type, customisation, gamename, steam3id, apiname, icon, percent, hidden, setname } = notify
+            const { id, type, customisation, gamename, steam3id, apiname, icon, percent, hidden } = notify
+            const text = await sanhelper.getnotifytext(notify)
 
             return {
                 id,
@@ -1099,9 +1100,9 @@ export const listeners = {
                 steam3id,
                 apiname,
                 name: notify.name,
-                unlockmsg: (customisation.usecustomtext && sanhelper.resolvevars(customisation.customtextunlockmsg,notify)) || (type === "set" ? (gamename || await language.get("gametitle")) : notify.type === "plat" ? await language.get("congrats") : await language.get("achievementunlocked")),
-                title: (customisation.usecustomtext && sanhelper.resolvevars(customisation.customtexttitle,notify)) || (type === "set" ? setname : type === "plat" ? await language.get("gamecomplete") : notify.name),
-                desc: (customisation.usecustomtext && sanhelper.resolvevars(customisation.customtextdesc,notify)) || (type === "set" ? await language.get("setcomplete") : type === "plat" ? await language.get("gamecompletedesc") : notify.desc),
+                unlockmsg: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtextunlockmsg,notify)) || (type === "set" ? (gamename || await language.get("gametitle")) : notify.type === "plat" ? await language.get("congrats") : await language.get("achievementunlocked")),
+                title: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtexttitle,notify)) || text.title,
+                desc: (customisation.usecustomtext && await sanhelper.resolvevars(customisation.customtextdesc,notify)) || text.desc,
                 icon,
                 percent: {
                     value: sanhelper.plattype(type) ? 0 : percent,
