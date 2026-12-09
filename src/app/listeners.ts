@@ -1778,10 +1778,14 @@ export const listeners = {
             updatetray(tray)
         })
 
-        // ipcMain.on("addtosteam",(event,imgpath: string,width: number,height: number) => {
-        //     if (!fs.existsSync(imgpath)) return log.write("WARN",`Unable to add media to Steam: "${imgpath}" does not exist`)
-        //     worker && worker.webContents.send("addtosteam",imgpath,width,height)
-        // })
+        ipcMain.on("addtosteam",(event,screenshotappid: number,steam3id: number,imgpath: string) => {
+            if (event) return
+            if (!worker || worker.isDestroyed() || appid !== screenshotappid) {
+                return log.write("WARN",`Unable to add media to Steam: game ${screenshotappid} is no longer active`)
+            }
+
+            worker.webContents.send("addtosteam",screenshotappid,steam3id,imgpath)
+        })
 
         ipcMain.on("gametimerwin",(event,value: boolean) => {
             if (value && gametimerwin) return log.write("WARN",`${defaultextwins.gametimer.wintitle} window already active`)

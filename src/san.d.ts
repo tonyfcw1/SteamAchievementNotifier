@@ -365,6 +365,7 @@ declare interface AchievementNum {
 
 declare interface Notify extends Achievement {
     id: number,
+    appid?: number,
     type: NotifyType,
     customisation: Customisation,
     icon: string,

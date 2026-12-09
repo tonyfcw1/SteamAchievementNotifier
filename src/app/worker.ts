@@ -1,13 +1,14 @@
-import { ipcRenderer } from "electron"
+import { ipcRenderer, nativeImage } from "electron"
 import fs from "fs"
 import path from "path"
-import { sanhelper } from "./sanhelper"
+import { __root, sanhelper } from "./sanhelper"
 import { log } from "./log"
 import { steam } from "./steam"
 import { sanconfig } from "./config"
 import { sanachievement } from "./achievement"
 import { utils } from "./utils"
 import { sannotify } from "./notify"
+import type { init as initSteamworks } from "../../deps/steamworks.js"
 
 declare global {
     interface Window {
@@ -184,14 +185,54 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
             pollrate: pollrate ?? 250
         },"started"))
 
-        // ipcRenderer.on("addtosteam",(event,imgpath: string,width: number,height: number) => {
-        //     try {
-        //         client.screenshots.addScreenshotToLibrary(imgpath,width,height)
-        //         log.write("INFO",`"${imgpath}" added to Steam successfully`)
-        //     } catch (err) {
-        //         log.write("WARN",`Unable to add media to Steam: ${(err as Error).message}`)
-        //     }
-        // })
+        let steamworks: ReturnType<typeof initSteamworks> | undefined
+
+        ipcRenderer.on("addtosteam",(_event,screenshotappid: number,screenshotuser: number,imgpath: string) => {
+            if (screenshotappid !== appid || screenshotuser !== steam3id || sanhelper.gameinfo.appid !== appid) {
+                return log.write("WARN",`Unable to add media to Steam: game or account changed before importing "${imgpath}"`)
+            }
+
+            try {
+                const data = fs.readFileSync(imgpath)
+                const img = nativeImage.createFromBuffer(data)
+                if (img.isEmpty()) throw new Error("Unable to read the saved image")
+
+                // A local screenshot can contain PNG data even when its filename ends in .jpg.
+                const ispng = data.subarray(0,8).equals(Buffer.from("89504e470d0a1a0a","hex"))
+                const isjpeg = data.subarray(0,3).equals(Buffer.from("ffd8ff","hex"))
+                if (!ispng && !isjpeg) throw new Error("Expected a PNG or JPEG screenshot")
+
+                if (!steamworks) {
+                    const steamworksdir = sanhelper.devmode
+                        ? path.join(__root,"deps","steamworks.js")
+                        : path.join(process.resourcesPath,"steamworks.js")
+                    const { init }: { init: typeof initSteamworks } = require(steamworksdir)
+                    steamworks = init(appid)
+                }
+
+                if (steamworks.utils.getAppId() !== appid || steamworks.localplayer.getSteamId().accountId !== steam3id) {
+                    throw new Error("Steamworks reported a different game or account")
+                }
+
+                // Pass the original image bytes in a separate file so Steam never receives the SAN path.
+                const tempdir = fs.mkdtempSync(path.join(sanhelper.temp,"steam-screenshot-"))
+                const steampath = path.join(tempdir,ispng ? "screenshot.png" : "screenshot.jpg")
+
+                try {
+                    fs.writeFileSync(steampath,data)
+                    const { width, height } = img.getSize()
+                    const handle = steamworks.screenshots.addScreenshotToLibrary(steampath,width,height)
+                    if (!handle) throw new Error("Steam rejected the screenshot")
+
+                    log.write("INFO",`"${imgpath}" added to Steam successfully`)
+                } finally {
+                    fs.rmSync(steampath,{ force: true })
+                    fs.rmdirSync(tempdir)
+                }
+            } catch (err) {
+                log.write("WARN",`Unable to add "${imgpath}" to Steam: ${(err as Error).message}`)
+            }
+        })
 
         Object.assign(workerinfo,{
             appid: appid,

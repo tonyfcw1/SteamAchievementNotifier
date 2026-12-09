@@ -22,6 +22,17 @@
     ],
     "extraResources": [
         {
+            "from": "deps/steamworks.js",
+            "to": "steamworks.js",
+            "filter": [
+                "index.js",
+                "LICENSE",
+                "dist/**/*.node",
+                "dist/**/*.dll",
+                "dist/**/*.so"
+            ]
+        },
+        {
             "from": "img",
             "to": "img",
             "filter": [

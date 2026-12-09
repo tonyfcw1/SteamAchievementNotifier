@@ -37,6 +37,13 @@ ipcMain.on("sswin",(event,notify?: Notify,src?: number) => {
 
 const sswins = new Map<number,SSWin>()
 
+const addtosteam = (notify: Notify,imgpath: string) => {
+    if (notify.ra || notify.istestnotification || !notify.appid || !notify.steam3id) return
+    if (!sanconfig.get().get("ssaddtosteam")) return
+
+    ipcMain.emit("addtosteam",null,notify.appid,notify.steam3id,imgpath)
+}
+
 export const screenshot = {
     sswinbounds: {
         bounds: {
@@ -367,8 +374,7 @@ export const screenshot = {
                     fs.copyFileSync(srcpath as string,ssimg)
                     log.write("INFO",`"${srcpath}" copied to "${ssimg}" successfully`)
                     
-                    // // Add generated media to Steam's Recordings and Screenshots menu
-                    // screenshot.addtosteam(!notify.istestnotification && config.get("ssaddtosteam"),ssimg,nativeImage.createFromPath(ssimg))
+                    addtosteam(notify,ssimg)
                 } catch (err) {
                     log.write("ERROR",`Unable to copy "${srcpath}" to "${imgpath}": ${err as Error}`)
                 }
@@ -471,8 +477,7 @@ export const screenshot = {
 
                         log.write("INFO",`${sswintype.replace(" Window","")} written to "${ssimg}" successfully`)
 
-                        // // Add generated media to Steam's Recordings and Screenshots menu
-                        // screenshot.addtosteam(!notify.istestnotification && config.get("ssaddtosteam"),ssimg,img) // Send the `<filename>_STEAM.<png|jpg>` copy to Steam
+                        addtosteam(notify,ssimg)
                     } catch (err) {
                         log.write("ERROR",`Error capturing screenshot for "${info.apiname}": ${err as Error}`)
                     }

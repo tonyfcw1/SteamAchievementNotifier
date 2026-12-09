@@ -26,6 +26,7 @@ export const sannotify = {
         const notify: Notify = {
             id: Math.round(Date.now() / Math.random() * 1000),
             ...info,
+            appid,
             unlocked: info.unlocked ?? true,
             hidden: info.hidden ?? false,
             desc: info.desc ?? "",
