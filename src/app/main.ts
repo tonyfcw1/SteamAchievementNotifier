@@ -31,7 +31,7 @@ export const startmainprocess = async (starttime: string) => {
         if (config === undefined) throw new Error(`"${path.join(sanhelper.appdata,"config.json")}" does not exist`)
 
         win = new BrowserWindow({
-            title: `Steam Achievement Notifier (V${sanhelper.version})`,
+            title: `Steam Achievement Notifier (V${sanhelper.displayversion})`,
             icon: path.join(__root,"img",`sanlogo.${process.platform === "linux" ? "png" : "ico"}`),
             width: config.get("width"),
             minWidth: 300,

@@ -76,7 +76,7 @@ if (sanhelper.devmode) {
 (async () => language.load())()
 sanhelper.tooltips(config.get("tooltips"))
 
-document.getElementById("version")!.textContent = `Steam Achievement Notifier (V${sanhelper.version})`
+document.getElementById("version")!.textContent = `Steam Achievement Notifier (V${sanhelper.displayversion})`
 document.getElementById("copyright")!.textContent = `Copyright © Jackson0ne ${new Date().getFullYear()}. All Rights Reserved.`
 
 const btns = new Map<string,string>([

@@ -108,14 +108,14 @@
         },
         "nsis": {
             "oneClick": true,
-            "artifactName": "SteamAchievementNotifier_V${version}.exe",
+            "artifactName": "SteamAchievementNotifier_V${version}-custom-restore.exe",
             "createDesktopShortcut": false,
             "deleteAppDataOnUninstall": true,
             "shortcutName": "Steam Achievement Notifier (V2.0)"
         },
         "linux": {
             "target": "AppImage",
-            "artifactName": "SteamAchievementNotifier_V${version}.AppImage",
+            "artifactName": "SteamAchievementNotifier_V${version}-custom-restore.AppImage",
             "icon": "img/sanlogo.png",
             "category": "Utility"
         },
