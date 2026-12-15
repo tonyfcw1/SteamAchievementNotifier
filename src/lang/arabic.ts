@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "النسبة المئوية المفتوحة/الإجمالية"
         },
         customtextvarsset: "اسم مجموعة الإنجازات",
-        customtextvarsplat: `رسالة "$gamecomplete"`
+        customtextvarsplat: `رسالة "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "إجمالي تقدم الإنجازات"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "وضع تجاوز النص",
                 ellipsis: "علامة الحذف",
                 scroll: "تمرير",
-                setplat: "إشعارات إكمال 100%"
+                setplat: "إشعارات إكمال 100%",
+                notifycard: "بطاقات الإشعارات",
+                notifycardshortcut: "اختصار البطاقة",
+                notifycardclick: "قبول نقرات الماوس"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "وسائط",
             content: {
+                steamss: "لقطة شاشة من Steam",
                 screenshots: "نوع الوسائط",
                 off: "إيقاف",
                 ssonly: "لقطة شاشة فقط",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "رسالة فتح القفل",
                 customtexttitle: "عنوان الإنجاز",
                 customtextdesc: "وصف الإنجاز",
+                customtextnotifycardprogresslbl: "تسمية تقدم البطاقة",
                 scrollrepeat: "تكرار التمرير"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "مقياس ظل الخط",
                 fontshadowx: "الإزاحة الأفقية",
                 fontshadowy: "الإزاحة الرأسية",
-                decorationshadow: "ظل الزخرفة"
+                decorationshadow: "ظل الزخرفة",
+                notifycardprogresslblfontcolor: "تسمية تقدم البطاقة",
+                notifycardprogressnumfontcolor: "النسبة المئوية لتقدم البطاقة",
+                notifycardshortcutbtncolor: "لون زر البطاقة",
+                notifycardshortcutbtnkeycolor: "لون مفاتيح البطاقة",
+                notifycardshortcutbtnfontcolor: "لون خط البطاقة"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "الندرة",
                 showhiddenicon: "عرض الرمز المخفي",
                 hiddenicon: "الرمز المخفي",
-                replacelogo: "استبدال الشعار"
+                replacelogo: "استبدال الشعار",
+                notifycardcustomkeys: "مفاتيح البطاقة المخصصة",
+                notifycardcombolen: "طول مجموعة المفاتيح",
+                notifycardkeyimg1: "صورة المجموعة 1",
+                notifycardkeyimg2: "صورة المجموعة 2",
+                notifycardkeyimg3: "صورة المجموعة 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `تحديد موقع إشعار التتبع`,
         shortcuts: "تشغيل إشعار اختبار عبر اختصار لوحة المفاتيح. يمكن تخصيص الاختصارات لكل نوع من أنواع الإشعارات",
         noiconcache: `تعطيل تخزين ذاكرة التخزين المؤقت لرموز الإنجازات أثناء تشغيل الألعاب.<br><br><span class="ttdesc">يمكن أن يحسن ذلك بشكل كبير من أداء التطبيق عند تشغيل الألعاب، وقد يحل أيضًا مشكلات التتبع مع الألعاب التي تحتوي على عدد كبير من الإنجازات. ومع ذلك، في الحالات النادرة، قد يؤدي تعطيل ذاكرة التخزين المؤقت للرموز إلى عدم ظهور رموز الإنجازات في الإشعارات</span>`,
+        steamss: "التقاط لقطة شاشة من Steam عند فتح إنجاز",
         screenshots: "حدد نوع الوسائط الإضافية التي سيتم إنشاؤها عند عرض إشعار",
         monitors: "الشاشة التي سيتم التقاطها عند التقاط لقطة الشاشة",
         hdrmode: `التقاط لقطات شاشة باستخدام طريقة متوافقة مع الشاشات التي تستخدم نطاق ديناميكي عالي (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `تعيين رسالة مخصصة ليتم عرضها داخل عنصر رسالة فتح القفل<br><br><span class="ttdesc">سيتم إخفاء هذا الخيار عند تعطيل التخصيص > الإعداد المسبق > عناصر الإشعار > رسالة فتح القفل</span>`,
         customtexttitle: `تعيين رسالة مخصصة ليتم عرضها داخل عنصر عنوان الإنجاز<br><br><span class="ttdesc">سيتم إخفاء هذا الخيار عند تعطيل التخصيص > الإعداد المسبق > عناصر الإشعار > عنوان الإنجاز</span>`,
         customtextdesc: `تعيين رسالة مخصصة ليتم عرضها داخل وصف الإنجاز<br><br><span class="ttdesc">سيتم إخفاء هذا الخيار عند تعطيل التخصيص > الإعداد المسبق > عناصر الإشعار > وصف الإنجاز</span>`,
+        customtextnotifycardprogresslbl: `تعيين رسالة مخصصة لتظهر كتسمية لإجمالي تقدم الإنجازات داخل بطاقة الإشعارات<br><br><span class="ttdesc">سيتم إخفاء هذا الخيار عند تعطيل الإعدادات > الإشعارات > بطاقات الإشعارات</span>`,
         notifylinemode: "تعيين الحد الأقصى لعدد أسطر النص التي سيتم عرضها داخل الإشعارات",
         notifyoverflow: "تعيين سلوك النص الذي يتجاوز المساحة المتاحة داخل الإشعارات",
         scrollrepeat: `تعيين عدد مرات تمرير النص الزائد أثناء ظهور الإشعار على الشاشة<br><br><span class="ttdesc">تعتمد سرعة التمرير على مدة العرض، ولكن قد لا تكون قيم التكرار المرتفعة مناسبة لجميع الإعدادات المسبقة</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `حدد النوع الفرعي لإشعار <span class="hl">100%</span> المراد تخصيصه<br><br><span class="ttdesc" nostar><ul><li><span class="hl">اللعبة</span>: الإشعار الذي يظهر عند فتح جميع الإنجازات في اللعبة</li><li><span class="hl">المجموعة</span>: الإشعار الذي يظهر عند فتح جميع الإنجازات في مجموعة إنجازات واحدة</li></ul></span>`,
         plugins: `تفعيل دعم تحميل الإضافات داخل التطبيق<br><br><span class="ttdesc">تعمل الإضافات على توسيع الوظائف لدعم منصات وألعاب أخرى، مما يتيح تتبع الإنجازات وعرض الإشعارات داخل التطبيق</span>`,
         loadplugin: "تحميل إضافة من القرص واستخراجها إلى مجلد الإضافات الخاص بالتطبيق",
-        ratestconnection: "اختبار الاتصال بواجهة RetroAchievements API باستخدام بيانات الاعتماد المقدمة"
+        ratestconnection: "اختبار الاتصال بواجهة RetroAchievements API باستخدام بيانات الاعتماد المقدمة",
+        notifycard: `توسيع الإشعار الحالي إلى عرض "بطاقة" باستخدام اختصار لوحة المفاتيح<br><br><span class="ttdesc">سيظل الإشعار الحالي معروضًا على الشاشة مؤقتًا حتى يتم الضغط على اختصار لوحة المفاتيح المحدد مرة أخرى</span><br><br><span class="ttdesc">لن يكون هذا الخيار متاحًا إلا عند ضبط <span class="hl">الحد الأقصى للإشعارات</span> على 1</span>`,
+        notifycardshortcut: `تحديد اختصار لوحة المفاتيح المستخدم لتوسيع الإشعار الحالي إلى عرض "بطاقة" أو إغلاق بطاقة إشعارات نشطة`,
+        notifycardclick: `السماح بالنقر على الإشعار لتوسيعه إلى عرض "بطاقة" أو لإغلاق بطاقة إشعار نشطة بالنقر على زر الاختصار<br><br><span class="ttdesc">قد يؤدي السماح للإشعارات بقبول نقرات الماوس أثناء ظهورها فوق لعبة نشطة إلى منع تسجيل النقرات داخل نافذة اللعبة</span>`,
+        notifycardprogresslblfontcolor: "تعيين لون تسمية النص لإجمالي تقدم الإنجازات داخل بطاقة الإشعارات",
+        notifycardprogressnumfontcolor: "تعيين لون النسبة المئوية لإجمالي تقدم الإنجازات داخل بطاقة الإشعارات",
+        notifycardshortcutbtncolor: "تعيين لون خلفية زر الاختصار داخل بطاقة الإشعارات",
+        notifycardshortcutbtnkeycolor: "تعيين لون خلفية مفاتيح لوحة المفاتيح المعروضة داخل زر الاختصار في بطاقة الإشعارات",
+        notifycardshortcutbtnfontcolor: "تعيين لون خط مفاتيح لوحة المفاتيح المعروضة داخل زر الاختصار في بطاقة الإشعارات",
+        notifycardcustomkeys: "استبدال مفاتيح لوحة المفاتيح المعروضة في بطاقة الإشعار بصور مخصصة",
+        notifycardcombolen: "تحديد عدد الصور التي سيتم عرضها بدلاً من مفاتيح لوحة المفاتيح الافتراضية في بطاقة الإشعار",
+        notifycardkeyimg1: "تحميل ملف صورة لعرضه كمفتاح أول في بطاقة الإشعار",
+        notifycardkeyimg2: "تحميل ملف صورة لعرضه كمفتاح ثانٍ في بطاقة الإشعار",
+        notifycardkeyimg3: "تحميل ملف صورة لعرضه كمفتاح ثالث في بطاقة الإشعار"
     },
     update: {
         updateavailable: "تحديث متاح",

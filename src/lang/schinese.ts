@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "已解锁/总百分比"
         },
         customtextvarsset: "成就集名称",
-        customtextvarsplat: `"$gamecomplete" 消息`
+        customtextvarsplat: `"$gamecomplete" 消息`,
+        customtextnotifycardprogresslbl: "成就总进度"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "溢出模式",
                 ellipsis: "省略号",
                 scroll: "滚动",
-                setplat: "100% 完成通知"
+                setplat: "100% 完成通知",
+                notifycard: "通知卡片",
+                notifycardshortcut: "卡片快捷键",
+                notifycardclick: "允许鼠标点击"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "媒体",
             content: {
+                steamss: "Steam 截图",
                 screenshots: "媒体类型",
                 off: "关闭",
                 ssonly: "仅截图",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "解锁消息",
                 customtexttitle: "成就标题",
                 customtextdesc: "成就描述",
+                customtextnotifycardprogresslbl: "卡片进度标签",
                 scrollrepeat: "滚动重复次数"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "字体阴影的缩放",
                 fontshadowx: "水平偏移",
                 fontshadowy: "垂直偏移",
-                decorationshadow: "装饰阴影"
+                decorationshadow: "装饰阴影",
+                notifycardprogresslblfontcolor: "卡片进度标签",
+                notifycardprogressnumfontcolor: "卡片进度百分比",
+                notifycardshortcutbtncolor: "卡片按钮颜色",
+                notifycardshortcutbtnkeycolor: "卡片按键颜色",
+                notifycardshortcutbtnfontcolor: "卡片字体颜色"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "稀有度",
                 showhiddenicon: "显示隐藏图标",
                 hiddenicon: "隐藏图标",
-                replacelogo: "替换徽标"
+                replacelogo: "替换徽标",
+                notifycardcustomkeys: "自定义卡片按键",
+                notifycardcombolen: "组合键长度",
+                notifycardkeyimg1: "组合键图片 1",
+                notifycardkeyimg2: "组合键图片 2",
+                notifycardkeyimg3: "组合键图片 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `设置跟踪通知的位置`,
         shortcuts: "通过键盘快捷键触发测试通知。可以为每种通知类型自定义快捷键",
         noiconcache: `启动游戏时禁用成就图标缓存。<br><br><span class="ttdesc">这可以显著提高应用程序在启动游戏时的性能，并可能解决具有大量成就的游戏中的跟踪问题。然而，在罕见的情况下，禁用图标缓存可能导致通知中缺少成就图标</span>`,
+        steamss: "在解锁成就时进行Steam截图",
         screenshots: "在显示通知时选择要创建的其他媒体类型",
         monitors: "在进行截图时要捕获的显示器",
         hdrmode: `使用与支持高动态范围（HDR）显示器兼容的方法进行截图`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `设置要在解锁消息元素中显示的自定义消息<br><br><span class="ttdesc">当自定义 > 预设 > 通知元素 > 解锁消息被禁用时，此选项将被隐藏</span>`,
         customtexttitle: `设置要在成就标题元素中显示的自定义消息<br><br><span class="ttdesc">当自定义 > 预设 > 通知元素 > 成就标题被禁用时，此选项将被隐藏</span>`,
         customtextdesc: `设置要在成就描述元素中显示的自定义消息<br><br><span class="ttdesc">当自定义 > 预设 > 通知元素 > 成就描述被禁用时，此选项将被隐藏</span>`,
+        customtextnotifycardprogresslbl: `设置一条自定义消息，作为通知卡片中成就总进度的标签显示<br><br><span class="ttdesc">当 设置 > 通知 > 通知卡片 被禁用时，此选项将隐藏</span>`,
         notifylinemode: "设置通知中显示的最大文本行数",
         notifyoverflow: "设置通知中文本溢出时的处理方式",
         scrollrepeat: `设置通知显示期间溢出文本的滚动次数<br><br><span class="ttdesc">滚动速度取决于显示时间，但较高的重复次数可能不适用于所有预设</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `选择要自定义的 <span class="hl">100%</span> 通知子类型<br><br><span class="ttdesc" nostar><ul><li><span class="hl">游戏</span>：当游戏中的所有成就均已解锁时显示的通知</li><li><span class="hl">套装</span>：当单个成就套装中的所有成就均已解锁时显示的通知</li></ul></span>`,
         plugins: `启用应用内插件加载支持<br><br><span class="ttdesc">插件可扩展其他平台/游戏的功能，以便在应用内追踪成就并显示通知</span>`,
         loadplugin: "从磁盘加载插件并将其解压到应用的插件目录",
-        ratestconnection: "使用提供的凭据测试与 RetroAchievements API 的连接"
+        ratestconnection: "使用提供的凭据测试与 RetroAchievements API 的连接",
+        notifycard: `使用键盘快捷键将当前通知展开为“卡片”视图<br><br><span class="ttdesc">当前通知将在屏幕上暂停显示，直到再次按下指定的键盘快捷键</span><br><br><span class="ttdesc">只有当<span class="hl">最大通知数量</span>设置为 1 时，此选项才可用</span>`,
+        notifycardshortcut: `指定用于将当前通知展开为“卡片”视图或关闭活动通知卡片的键盘快捷键`,
+        notifycardclick: `允许点击通知将其展开为“卡片”视图，或点击快捷按钮关闭当前活动的通知卡片<br><br><span class="ttdesc">允许通知在活动游戏上方显示时接收鼠标点击，可能导致游戏窗口无法正常识别鼠标点击</span>`,
+        notifycardprogresslblfontcolor: "设置通知卡片中成就总进度文本标签的颜色",
+        notifycardprogressnumfontcolor: "设置通知卡片中成就总进度百分比的颜色",
+        notifycardshortcutbtncolor: "设置通知卡片中快捷键按钮的背景颜色",
+        notifycardshortcutbtnkeycolor: "设置通知卡片中快捷键按钮内显示的键盘按键的背景颜色",
+        notifycardshortcutbtnfontcolor: "设置通知卡片中快捷键按钮内显示的键盘按键的字体颜色",
+        notifycardcustomkeys: "将通知卡片中显示的键盘按键替换为自定义图片",
+        notifycardcombolen: "设置通知卡片中用于替代默认键盘按键的图片数量",
+        notifycardkeyimg1: "加载一个图片文件，用作通知卡片中的第一个按键",
+        notifycardkeyimg2: "加载一个图片文件，用作通知卡片中的第二个按键",
+        notifycardkeyimg3: "加载一个图片文件，用作通知卡片中的第三个按键"
     },
     update: {
         updateavailable: "有可用更新",

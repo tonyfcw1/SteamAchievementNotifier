@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Låst opp/totalt prosent"
         },
         customtextvarsset: "Navn på prestasjonssett",
-        customtextvarsplat: `"$gamecomplete"-melding`
+        customtextvarsplat: `"$gamecomplete"-melding`,
+        customtextnotifycardprogresslbl: "Total fremgang for prestasjoner"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Overflytsmodus",
                 ellipsis: "Utelatelsestegn",
                 scroll: "Rulling",
-                setplat: "100 % fullføringsvarsler"
+                setplat: "100 % fullføringsvarsler",
+                notifycard: "Varslingskort",
+                notifycardshortcut: "Kortsnarvei",
+                notifycardclick: "Tillat museklikk"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Medier",
             content: {
+                steamss: "Steam-skjermbilde",
                 screenshots: "Medietype",
                 off: "Av",
                 ssonly: "Kun skjermbilde",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Opplåsingsmelding",
                 customtexttitle: "Prestasjonstittel",
                 customtextdesc: "Prestasjonsbeskrivelse",
+                customtextnotifycardprogresslbl: "Etikett for kortfremgang",
                 scrollrepeat: "Gjenta rulling"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Fontskygge Skala",
                 fontshadowx: "Horisontal Forskyvning",
                 fontshadowy: "Vertikal Forskyvning",
-                decorationshadow: "Dekorasjonsskygge"
+                decorationshadow: "Dekorasjonsskygge",
+                notifycardprogresslblfontcolor: "Etikett for kortfremgang",
+                notifycardprogressnumfontcolor: "Prosent for kortfremgang",
+                notifycardshortcutbtncolor: "Farge på kortknapp",
+                notifycardshortcutbtnkeycolor: "Farge på korttaster",
+                notifycardshortcutbtnfontcolor: "Skriftfarge på kort"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "Sjeldenhet",
                 showhiddenicon: "Vis skjult ikon",
                 hiddenicon: "Skjult ikon",
-                replacelogo: "Erstatt Logo"
+                replacelogo: "Erstatt Logo",
+                notifycardcustomkeys: "Egendefinerte korttaster",
+                notifycardcombolen: "Kombinasjonslengde",
+                notifycardkeyimg1: "Kombinasjonsbilde 1",
+                notifycardkeyimg2: "Kombinasjonsbilde 2",
+                notifycardkeyimg3: "Kombinasjonsbilde 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `Angi posisjonen til sporingvarslingen`,
         shortcuts: "Utløs en testvarsel via en tastatursnarvei. Snarveier kan tilpasses for hver varslingstype",
         noiconcache: `Deaktiver ikonbuffer ved oppstart av spill.<br><br><span class="ttdesc">Dette kan betydelig forbedre appens ytelse ved oppstart av spill, og løse sporingsproblemer med spill som har et stort antall prestasjoner. Imidlertid kan deaktivering av ikonbuffer i sjeldne tilfeller føre til manglende prestasjonsikoner i varsler</span>`,
+        steamss: "Ta et Steam-skjermbilde når en prestasjon blir låst opp",
         screenshots: "Velg typen ekstra medier som skal opprettes når en varsling vises",
         monitors: "Skjermen som vil bli fanget når skjermbildet tas",
         hdrmode: `Ta skjermbilder ved hjelp av en metode som er kompatibel med skjermer som bruker High Dynamic Range (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Angi en egendefinert melding som skal vises i elementet Opplåsingsmelding<br><br><span class="ttdesc">Dette alternativet skjules når Tilpasning > Forhåndsinnstilling > Varselselementer > Opplåsingsmelding er deaktivert</span>`,
         customtexttitle: `Angi en egendefinert melding som skal vises i elementet Prestasjonstittel<br><br><span class="ttdesc">Dette alternativet skjules når Tilpasning > Forhåndsinnstilling > Varselselementer > Prestasjonstittel er deaktivert</span>`,
         customtextdesc: `Angi en egendefinert melding som skal vises i elementet Prestasjonsbeskrivelse<br><br><span class="ttdesc">Dette alternativet skjules når Tilpasning > Forhåndsinnstilling > Varselselementer > Prestasjonsbeskrivelse er deaktivert</span>`,
+        customtextnotifycardprogresslbl: `Angi en egendefinert melding som skal vises som etikett for total fremgang for prestasjoner i varslingskortet<br><br><span class="ttdesc">Dette alternativet skjules når Innstillinger > Varsler > Varslingskort er deaktivert</span>`,
         notifylinemode: "Angi maksimalt antall tekstlinjer som skal vises i varsler",
         notifyoverflow: "Angi hvordan tekst som overskrider tilgjengelig plass, skal håndteres i varsler",
         scrollrepeat: `Angi hvor mange ganger tekst som overskrider tilgjengelig plass, skal rulle mens varslingen vises på skjermen<br><br><span class="ttdesc">Rullehastigheten avhenger av visningstiden, men høyere gjentakelsesverdier passer kanskje ikke for alle forhåndsinnstillinger</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Velg undertypen for <span class="hl">100 %</span>-varsler som skal tilpasses<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spill</span>: Varslet som vises når alle prestasjonene i spillet er låst opp</li><li><span class="hl">Sett</span>: Varslet som vises når alle prestasjonene i ett enkelt prestasjonssett er låst opp</li></ul></span>`,
         plugins: `Aktiver støtte for innlasting av programtillegg i appen<br><br><span class="ttdesc">Programtillegg utvider funksjonaliteten ved å gjøre det mulig å spore prestasjoner og vise varsler for andre plattformer og spill i appen</span>`,
         loadplugin: "Last inn et programtillegg fra disken og pakk det ut i appens programtilleggmappe",
-        ratestconnection: "Test tilkoblingen til RetroAchievements API med den oppgitte påloggingsinformasjonen"
+        ratestconnection: "Test tilkoblingen til RetroAchievements API med den oppgitte påloggingsinformasjonen",
+        notifycard: `Utvid det gjeldende varselet til en «kortvisning» ved hjelp av en hurtigtast<br><br><span class="ttdesc">Det gjeldende varselet settes på pause på skjermen til den angitte hurtigtasten trykkes på igjen</span><br><br><span class="ttdesc">Dette alternativet er bare tilgjengelig når <span class="hl">Maksimalt antall varsler</span> er satt til 1</span>`,
+        notifycardshortcut: `Angi hurtigtasten som brukes til å utvide det gjeldende varselet til en «kortvisning» eller lukke et aktivt varslingskort`,
+        notifycardclick: `Tillat at et klikk på varslingen utvider den til en «kortvisning», eller at et aktivt varslingskort lukkes ved å klikke på snarveiknappen<br><br><span class="ttdesc">Hvis varsler tillates å motta museklikk mens de vises over et aktivt spill, kan det føre til at klikk ikke registreres i spillvinduet</span>`,
+        notifycardprogresslblfontcolor: "Angi fargen på tekstetiketten for total fremgang for prestasjoner i varslingskortet",
+        notifycardprogressnumfontcolor: "Angi fargen på prosentandelen for total fremgang for prestasjoner i varslingskortet",
+        notifycardshortcutbtncolor: "Angi bakgrunnsfargen på snarveiknappen i varslingskortet",
+        notifycardshortcutbtnkeycolor: "Angi bakgrunnsfargen på tastene som vises i snarveiknappen i varslingskortet",
+        notifycardshortcutbtnfontcolor: "Angi skriftfargen på tastene som vises i snarveiknappen i varslingskortet",
+        notifycardcustomkeys: "Erstatt tastene som vises på varslingskortet med egendefinerte bilder",
+        notifycardcombolen: "Angi antall bilder som skal vises i stedet for standardtastene på varslingskortet",
+        notifycardkeyimg1: "Last inn en bildefil som skal vises som den første tasten på varslingskortet",
+        notifycardkeyimg2: "Last inn en bildefil som skal vises som den andre tasten på varslingskortet",
+        notifycardkeyimg3: "Last inn en bildefil som skal vises som den tredje tasten på varslingskortet"
     },
     update: {
         updateavailable: "Oppdatering tilgjengelig",

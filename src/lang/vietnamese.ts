@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Tỷ lệ phần trăm đã mở khóa/tổng cộng"
         },
         customtextvarsset: "Tên bộ thành tích",
-        customtextvarsplat: `Thông báo "$gamecomplete"`
+        customtextvarsplat: `Thông báo "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Tiến trình thành tích tổng thể"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Chế độ tràn",
                 ellipsis: "Dấu ba chấm",
                 scroll: "Cuộn",
-                setplat: "Thông báo hoàn thành 100%"
+                setplat: "Thông báo hoàn thành 100%",
+                notifycard: "Thẻ thông báo",
+                notifycardshortcut: "Phím tắt thẻ",
+                notifycardclick: "Cho phép nhấp chuột"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Đa phương tiện",
             content: {
+                steamss: "Ảnh chụp màn hình Steam",
                 screenshots: "Loại phương tiện",
                 off: "Tắt",
                 ssonly: "Chỉ Ảnh Chụp Màn hình",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Thông báo mở khóa",
                 customtexttitle: "Tiêu đề thành tích",
                 customtextdesc: "Mô tả thành tích",
+                customtextnotifycardprogresslbl: "Nhãn tiến trình thẻ",
                 scrollrepeat: "Số lần cuộn lặp lại"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Tỷ lệ bóng chữ",
                 fontshadowx: "Độ dịch chuyển ngang",
                 fontshadowy: "Độ dịch chuyển dọc",
-                decorationshadow: "Bóng trang trí"
+                decorationshadow: "Bóng trang trí",
+                notifycardprogresslblfontcolor: "Màu nhãn tiến trình thẻ",
+                notifycardprogressnumfontcolor: "Màu phần trăm tiến trình thẻ",
+                notifycardshortcutbtncolor: "Màu nút thẻ",
+                notifycardshortcutbtnkeycolor: "Màu phím thẻ",
+                notifycardshortcutbtnfontcolor: "Màu chữ thẻ"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "Độ hiếm",
                 showhiddenicon: "Hiển thị biểu tượng ẩn",
                 hiddenicon: "Biểu tượng ẩn",
-                replacelogo: "Thay Đổi Logo"
+                replacelogo: "Thay Đổi Logo",
+                notifycardcustomkeys: "Phím thẻ tùy chỉnh",
+                notifycardcombolen: "Độ dài tổ hợp phím",
+                notifycardkeyimg1: "Hình ảnh tổ hợp phím 1",
+                notifycardkeyimg2: "Hình ảnh tổ hợp phím 2",
+                notifycardkeyimg3: "Hình ảnh tổ hợp phím 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `Đặt vị trí của thông báo theo dõi`,
         shortcuts: "Kích hoạt Thông báo Kiểm tra thông qua phím tắt bàn phím. Phím tắt có thể được tùy chỉnh cho mỗi loại thông báo",
         noiconcache: `Tắt việc lưu cache biểu tượng thành tự động khi khởi động trò chơi.<br><br><span class="ttdesc">Điều này có thể cải thiện đáng kể hiệu suất ứng dụng khi khởi động trò chơi và cũng có thể giải quyết các vấn đề theo dõi trong các trò chơi có số lượng thành tựu lớn. Tuy nhiên, trong các trường hợp hiếm hoi, việc tắt bộ nhớ cache biểu tượng có thể dẫn đến việc thiếu biểu tượng thành tựu trong thông báo</span>`,
+        steamss: "Chụp ảnh Màn hình Steam khi mở khóa thành tựu",
         screenshots: "Chọn loại Phương tiện Bổ sung để tạo khi hiển thị thông báo",
         monitors: "Màn hình sẽ được chụp ảnh khi chụp ảnh màn hình",
         hdrmode: `Chụp ảnh màn hình bằng phương pháp tương thích với các màn hình sử dụng công nghệ High Dynamic Range (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Thông báo mở khóa<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Thông báo mở khóa bị tắt</span>`,
         customtexttitle: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Tiêu đề thành tích<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Tiêu đề thành tích bị tắt</span>`,
         customtextdesc: `Đặt thông báo tùy chỉnh sẽ được hiển thị trong thành phần Mô tả thành tích<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Tùy chỉnh > Cài đặt sẵn > Thành phần thông báo > Mô tả thành tích bị tắt</span>`,
+        customtextnotifycardprogresslbl: `Đặt thông báo tùy chỉnh sẽ được hiển thị làm nhãn cho tiến trình thành tích tổng thể trong thẻ thông báo<br><br><span class="ttdesc">Tùy chọn này sẽ bị ẩn khi Cài đặt > Thông báo > Thẻ thông báo bị tắt</span>`,
         notifylinemode: "Thiết lập số dòng văn bản tối đa hiển thị trong thông báo",
         notifyoverflow: "Thiết lập cách xử lý văn bản tràn trong thông báo",
         scrollrepeat: `Thiết lập số lần văn bản tràn sẽ cuộn trong khi thông báo đang hiển thị trên màn hình<br><br><span class="ttdesc">Tốc độ cuộn phụ thuộc vào Thời gian hiển thị, nhưng giá trị lặp lại cao có thể không phù hợp với tất cả các cấu hình cài đặt sẵn</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Chọn loại phụ của thông báo <span class="hl">100%</span> để tùy chỉnh<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Trò chơi</span>: Thông báo hiển thị khi tất cả thành tích trong trò chơi đã được mở khóa</li><li><span class="hl">Bộ thành tích</span>: Thông báo hiển thị khi tất cả thành tích trong một bộ thành tích đã được mở khóa</li></ul></span>`,
         plugins: `Bật hỗ trợ tải tiện ích bổ sung trong ứng dụng<br><br><span class="ttdesc">Tiện ích bổ sung mở rộng chức năng cho các nền tảng/trò chơi khác, cho phép theo dõi thành tích và hiển thị thông báo trong ứng dụng</span>`,
         loadplugin: "Tải tiện ích bổ sung từ ổ đĩa và giải nén vào thư mục tiện ích bổ sung của ứng dụng",
-        ratestconnection: "Kiểm tra kết nối với API RetroAchievements bằng thông tin đăng nhập đã cung cấp"
+        ratestconnection: "Kiểm tra kết nối với API RetroAchievements bằng thông tin đăng nhập đã cung cấp",
+        notifycard: `Mở rộng thông báo hiện tại thành dạng xem "thẻ" bằng phím tắt bàn phím<br><br><span class="ttdesc">Thông báo hiện tại sẽ được tạm dừng hiển thị trên màn hình cho đến khi phím tắt bàn phím được chỉ định được nhấn lại</span><br><br><span class="ttdesc">Tùy chọn này chỉ khả dụng khi <span class="hl">Số lượng thông báo tối đa</span> được đặt thành 1</span>`,
+        notifycardshortcut: `Chỉ định phím tắt bàn phím được sử dụng để mở rộng thông báo hiện tại thành dạng xem "thẻ" hoặc đóng thẻ thông báo đang hoạt động`,
+        notifycardclick: `Cho phép nhấp vào thông báo để mở rộng thành chế độ xem "thẻ" hoặc nhấp vào nút phím tắt để đóng thẻ thông báo đang hoạt động<br><br><span class="ttdesc">Cho phép thông báo nhận thao tác nhấp chuột khi hiển thị phía trên một trò chơi đang chạy có thể khiến các thao tác nhấp chuột trong cửa sổ trò chơi không được ghi nhận</span>`,
+        notifycardprogresslblfontcolor: "Đặt màu cho nhãn văn bản của tiến trình thành tích tổng thể trong thẻ thông báo",
+        notifycardprogressnumfontcolor: "Đặt màu cho tỷ lệ phần trăm của tiến trình thành tích tổng thể trong thẻ thông báo",
+        notifycardshortcutbtncolor: "Đặt màu nền của nút phím tắt trong thẻ thông báo",
+        notifycardshortcutbtnkeycolor: "Đặt màu nền của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
+        notifycardshortcutbtnfontcolor: "Đặt màu chữ của các phím bàn phím được hiển thị bên trong nút phím tắt trong thẻ thông báo",
+        notifycardcustomkeys: "Thay thế các phím bàn phím hiển thị trên thẻ thông báo bằng hình ảnh tùy chỉnh",
+        notifycardcombolen: "Đặt số lượng hình ảnh sẽ hiển thị thay cho các phím bàn phím mặc định trên thẻ thông báo",
+        notifycardkeyimg1: "Tải tệp hình ảnh để hiển thị làm phím đầu tiên trên thẻ thông báo",
+        notifycardkeyimg2: "Tải tệp hình ảnh để hiển thị làm phím thứ hai trên thẻ thông báo",
+        notifycardkeyimg3: "Tải tệp hình ảnh để hiển thị làm phím thứ ba trên thẻ thông báo"
     },
     update: {
         updateavailable: "Có bản cập nhật mới",

@@ -431,9 +431,11 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
                 for (const id of (["","bronze","silver"] as const)) {
                     if (optbtn.id === `iconborderimg${id}`) return sanhelper.setfilepath("img",`saniconborder${id ? `_${id}` : ""}.png`)
                 }
+                
                 if (optbtn.id === "plat") return sanhelper.setfilepath("img","ribbon.svg")
                 if (optbtn.id === "maskimg") return sanhelper.setfilepath("img","san_trophy_mask.png")
                 if (optbtn.id === "customimgicon") return sanhelper.setfilepath("img","sanlogosquare.svg")
+                if (optbtn.id.startsWith("notifycardkeyimg")) return sanconfig.defaultfiles[optbtn.id] as string
                 if (optbtn.id !== "logo" && !optbtn.id.includes("decoration")) return ""
 
                 if (optbtn.id === "logo") return sanconfig.defaulticons.get(preset)!["logo"] as string
@@ -595,6 +597,8 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
                 addHTML: Object.entries(vars).map(([key,value]) => `<span class="wrapper"><code class="ttcode">{${key}}</code></span>=<span>${value}`).join("</span>")
             })
         }
+
+        document.body.toggleAttribute("notifycard",config.get("notifycard"))
     }
 
     document.body.toggleAttribute("nativeos",config.get(`${keypath}.preset`) === "os")
@@ -1021,11 +1025,13 @@ window.addEventListener("lang",async () => {
 
 const checkdialogstatus = (input: HTMLInputElement) => config.set(input.id,input.checked)
 
+ipcRenderer.on("notifypause",(event,pause: boolean) => document.querySelector(".rect#test > #progresscircle")!.toggleAttribute("paused",pause))
+
 ipcRenderer.on("notifyprogress",(event,displaytime: number,finish?: boolean) => {
     const progresscircle = document.querySelector(".rect#test > #progresscircle")! as HTMLElement
     progresscircle.style.setProperty("--displaytime",`${displaytime * 1000}ms`)
 
-    if (finish) return progresscircle.removeAttribute("running")
+    if (finish) return ["running","paused"].forEach(attr => progresscircle.removeAttribute(attr))
     progresscircle.setAttribute("running","")
 })
 

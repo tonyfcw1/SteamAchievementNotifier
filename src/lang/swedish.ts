@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Upplåst/total procentandel"
         },
         customtextvarsset: "Namn på prestationsuppsättning",
-        customtextvarsplat: `"$gamecomplete"-meddelande`
+        customtextvarsplat: `"$gamecomplete"-meddelande`,
+        customtextnotifycardprogresslbl: "Totala prestationer"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Överflödesläge",
                 ellipsis: "Ellips",
                 scroll: "Rullning",
-                setplat: "100 % slutförandemeddelanden"
+                setplat: "100 % slutförandemeddelanden",
+                notifycard: "Aviseringskort",
+                notifycardshortcut: "Kortkommando för kort",
+                notifycardclick: "Tillåt musklick"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Steam-skärmbild",
                 screenshots: "Medietyp",
                 off: "Av",
                 ssonly: "Endast skärmbild",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Upplåsningsmeddelande",
                 customtexttitle: "Prestationstitel",
                 customtextdesc: "Prestationsbeskrivning",
+                customtextnotifycardprogresslbl: "Förloppsetikett för kort",
                 scrollrepeat: "Upprepad rullning"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Teckensnittets skuggsalning",
                 fontshadowx: "Horisontell förskjutning",
                 fontshadowy: "Vertikal förskjutning",
-                decorationshadow: "Dekorationsskugga"
+                decorationshadow: "Dekorationsskugga",
+                notifycardprogresslblfontcolor: "Färg på kortets förloppsetikett",
+                notifycardprogressnumfontcolor: "Färg på kortets förloppsprocent",
+                notifycardshortcutbtncolor: "Färg på kortets knapp",
+                notifycardshortcutbtnkeycolor: "Färg på kortets tangenter",
+                notifycardshortcutbtnfontcolor: "Teckenfärg på kortet"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "Sällsynthet",
                 showhiddenicon: "Visa Dold ikon",
                 hiddenicon: "Dold ikon",
-                replacelogo: "Ersätt Logo"
+                replacelogo: "Ersätt Logo",
+                notifycardcustomkeys: "Anpassade korttangenter",
+                notifycardcombolen: "Kombinationslängd",
+                notifycardkeyimg1: "Kombinationsbild 1",
+                notifycardkeyimg2: "Kombinationsbild 2",
+                notifycardkeyimg3: "Kombinationsbild 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `Ange positionen för spårningsmeddelandet`,
         shortcuts: "Utlös ett testmeddelande via en tangentbordsgenväg. Genvägar kan anpassas för varje typ av avisering",
         noiconcache: `Inaktiverar ikoncaching vid start av spel.<br><br><span class="ttdesc">Detta kan betydligt förbättra appens prestanda vid start av spel och lösa även spårningsproblem med spel som har ett stort antal prestationer. Dock kan inaktivering av ikoncaching i sällsynta fall leda till att prestationsikoner saknas i aviseringar</span>`,
+        steamss: "Ta en Steam-skärmdump när en prestation låses upp",
         screenshots: "Välj typen av ytterligare media som ska skapas när en avisering visas",
         monitors: "Monitorn som kommer att fångas när skärmdumpen tas",
         hdrmode: `Ta skärmbilder med en metod som är kompatibel med skärmar som använder High Dynamic Range (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Ange ett anpassat meddelande som ska visas i elementet Upplåsningsmeddelande<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Upplåsningsmeddelande är inaktiverat</span>`,
         customtexttitle: `Ange ett anpassat meddelande som ska visas i elementet Prestationstitel<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Prestationstitel är inaktiverat</span>`,
         customtextdesc: `Ange ett anpassat meddelande som ska visas i elementet Prestationsbeskrivning<br><br><span class="ttdesc">Detta alternativ döljs när Anpassning > Förinställning > Aviseringselement > Prestationsbeskrivning är inaktiverat</span>`,
+        customtextnotifycardprogresslbl: `Ange ett anpassat meddelande som ska visas som etikett för de totala prestationernas förlopp i aviseringskortet<br><br><span class="ttdesc">Det här alternativet döljs när Inställningar > Aviseringar > Aviseringskort är inaktiverat</span>`,
         notifylinemode: "Ställ in det maximala antalet textrader som ska visas i aviseringar",
         notifyoverflow: "Ställ in hur överflödande text ska hanteras i aviseringar",
         scrollrepeat: `Ställ in hur många gånger överflödande text ska rulla medan aviseringen visas på skärmen<br><br><span class="ttdesc">Rullningshastigheten beror på visningstiden, men högre upprepningsvärden kanske inte passar alla förinställningar</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Välj vilken <span class="hl">100%</span>-aviseringstyp som ska anpassas<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spel</span>: Aviseringen som visas när alla prestationer i spelet har låsts upp</li><li><span class="hl">Set</span>: Aviseringen som visas när alla prestationer i ett enskilt prestationsset har låsts upp</li></ul></span>`,
         plugins: `Aktivera stöd för att läsa in tillägg i appen<br><br><span class="ttdesc">Tillägg utökar funktionaliteten för andra plattformar/spel så att prestationer kan spåras och aviseringar visas i appen</span>`,
         loadplugin: "Läs in ett tillägg från disken och extrahera det till appens tilläggskatalog",
-        ratestconnection: "Testa anslutningen till RetroAchievements API med de angivna inloggningsuppgifterna"
+        ratestconnection: "Testa anslutningen till RetroAchievements API med de angivna inloggningsuppgifterna",
+        notifycard: `Expandera den aktuella aviseringen till en "kortvy" med hjälp av ett kortkommando<br><br><span class="ttdesc">Den aktuella aviseringen pausas på skärmen tills det angivna kortkommandot trycks ned igen</span><br><br><span class="ttdesc">Det här alternativet är endast tillgängligt när <span class="hl">Maximalt antal aviseringar</span> är inställt på 1</span>`,
+        notifycardshortcut: `Ange det kortkommando som används för att expandera den aktuella aviseringen till en "kortvy" eller stänga ett aktivt aviseringskort`,
+        notifycardclick: `Tillåt att ett klick på aviseringen expanderar den till en "kortvy", eller att ett aktivt aviseringskort stängs genom att klicka på genvägsknappen<br><br><span class="ttdesc">Om aviseringar tillåts ta emot musklick medan de visas ovanför ett aktivt spel kan det leda till att klick inte registreras i spelfönstret</span>`,
+        notifycardprogresslblfontcolor: "Ange textetikettens färg för de totala prestationernas förlopp i aviseringskortet",
+        notifycardprogressnumfontcolor: "Ange procenttalets färg för de totala prestationernas förlopp i aviseringskortet",
+        notifycardshortcutbtncolor: "Ange bakgrundsfärgen för genvägsknappen i aviseringskortet",
+        notifycardshortcutbtnkeycolor: "Ange bakgrundsfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
+        notifycardshortcutbtnfontcolor: "Ange teckenfärgen för tangentbordstangenterna som visas inuti genvägsknappen i aviseringskortet",
+        notifycardcustomkeys: "Ersätt tangenterna som visas på aviseringskortet med anpassade bilder",
+        notifycardcombolen: "Ange antalet bilder som ska visas istället för standardtangenterna på aviseringskortet",
+        notifycardkeyimg1: "Ladda en bildfil som ska visas som den första tangenten på aviseringskortet",
+        notifycardkeyimg2: "Ladda en bildfil som ska visas som den andra tangenten på aviseringskortet",
+        notifycardkeyimg3: "Ladda en bildfil som ska visas som den tredje tangenten på aviseringskortet"
     },
     update: {
         updateavailable: "Uppdatering tillgänglig",

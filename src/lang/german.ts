@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Freigeschalteter/Gesamtprozentsatz"
         },
         customtextvarsset: "Name des Achievement-Sets",
-        customtextvarsplat: `"$gamecomplete"-Nachricht`
+        customtextvarsplat: `"$gamecomplete"-Nachricht`,
+        customtextnotifycardprogresslbl: "Gesamtfortschritt der Erfolge"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Überlaufmodus",
                 ellipsis: "Auslassungspunkte",
                 scroll: "Scrollen",
-                setplat: "100%-Abschlussbenachrichtigungen"
+                setplat: "100%-Abschlussbenachrichtigungen",
+                notifycard: "Benachrichtigungskarten",
+                notifycardshortcut: "Tastenkombination für Karte",
+                notifycardclick: "Mausklicks akzeptieren"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Medien",
             content: {
+                steamss: "Steam-Screenshot",
                 screenshots: "Medientyp",
                 off: "Aus",
                 ssonly: "Nur Screenshot",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Freischaltungsnachricht",
                 customtexttitle: "Achievement-Titel",
                 customtextdesc: "Achievement-Beschreibung",
+                customtextnotifycardprogresslbl: "Fortschrittsbezeichnung der Karte",
                 scrollrepeat: "Scroll-Wiederholung"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Skalierung des Schriftschattens",
                 fontshadowx: "Horizontale Verschiebung",
                 fontshadowy: "Vertikale Verschiebung",
-                decorationshadow: "Dekorationsschatten"
+                decorationshadow: "Dekorationsschatten",
+                notifycardprogresslblfontcolor: "Fortschrittsbezeichnung der Karte",
+                notifycardprogressnumfontcolor: "Fortschrittsprozentsatz der Karte",
+                notifycardshortcutbtncolor: "Farbe der Kartenschaltfläche",
+                notifycardshortcutbtnkeycolor: "Farbe der Kartentasten",
+                notifycardshortcutbtnfontcolor: "Schriftfarbe der Karte"
             }
         },
         icons: {
@@ -555,6 +566,14 @@ export const translations = {
                 showhiddenicon: "Verstecktes Symbol anzeigen",
                 hiddenicon: "Verstecktes Symbol",
                 replacelogo: "Logo Ersetzen",
+                notifycardcustomkeys: "Benutzerdefinierte Kartentasten",
+                notifycardcombolen: "Kombinationslänge",
+                notifycardkeyimg1: "Kombinationsbild 1",
+                notifycardkeyimg2: "Kombinationsbild 2",
+                notifycardkeyimg3: "Kombinationsbild 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `Legen Sie den Ort der Verfolgungsbenachrichtigung fest`,
         shortcuts: "Lösen Sie eine Testbenachrichtigung über eine Tastenkombination aus. Die Tastenkombinationen können für jeden Benachrichtigungstyp individuell angepasst werden",
         noiconcache: `Deaktiviert das Zwischenspeichern von Erfolgssymbolen beim Starten von Spielen.<br><br><span class="ttdesc">Dies kann die Leistung der App beim Starten von Spielen erheblich verbessern und auch Probleme mit der Verfolgung von Spielen mit einer großen Anzahl von Erfolgen lösen. Die Deaktivierung des Icon-Caches kann jedoch in seltenen Fällen dazu führen, dass Erfolgssymbole in Benachrichtigungen fehlen</span>`,
+        steamss: "Erstellen Sie einen Steam-Screenshot, wenn ein Erfolg freigeschaltet wird",
         screenshots: "Wählen Sie den Typ des zusätzlichen Mediums aus, das erstellt werden soll, wenn eine Benachrichtigung angezeigt wird",
         monitors: "Der Monitor, der erfasst wird, wenn der Screenshot aufgenommen wird",
         hdrmode: `Screenshots aufnehmen mit einer Methode, die mit Monitoren kompatibel ist, die High Dynamic Range (HDR) verwenden`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Eine benutzerdefinierte Nachricht festlegen, die innerhalb des Elements Freischaltungsnachricht angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Anpassen > Voreinstellung > Benachrichtigungselemente > Freischaltungsnachricht deaktiviert ist</span>`,
         customtexttitle: `Eine benutzerdefinierte Nachricht festlegen, die innerhalb des Elements Achievement-Titel angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Anpassen > Voreinstellung > Benachrichtigungselemente > Achievement-Titel deaktiviert ist</span>`,
         customtextdesc: `Eine benutzerdefinierte Nachricht festlegen, die innerhalb des Elements Achievement-Beschreibung angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Anpassen > Voreinstellung > Benachrichtigungselemente > Achievement-Beschreibung deaktiviert ist</span>`,
+        customtextnotifycardprogresslbl: `Lege eine benutzerdefinierte Nachricht fest, die als Bezeichnung für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte angezeigt wird<br><br><span class="ttdesc">Diese Option wird ausgeblendet, wenn Einstellungen > Benachrichtigungen > Benachrichtigungskarten deaktiviert ist</span>`,
         notifylinemode: "Legt die maximale Anzahl der Textzeilen fest, die in Benachrichtigungen angezeigt werden",
         notifyoverflow: "Legt fest, wie überlaufender Text in Benachrichtigungen behandelt wird",
         scrollrepeat: `Legt fest, wie oft überlaufender Text scrollt, während die Benachrichtigung auf dem Bildschirm angezeigt wird<br><br><span class="ttdesc">Die Scroll-Geschwindigkeit hängt von der Anzeigedauer ab, aber höhere Wiederholungswerte sind möglicherweise nicht für alle Voreinstellungen geeignet</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Wähle den <span class="hl">100%</span>-Benachrichtigungsuntertyp aus, der angepasst werden soll<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Spiel</span>: Die Benachrichtigung, die angezeigt wird, wenn alle Achievements im Spiel freigeschaltet wurden</li><li><span class="hl">Set</span>: Die Benachrichtigung, die angezeigt wird, wenn alle Achievements in einem einzelnen Achievement-Set freigeschaltet wurden</li></ul></span>`,
         plugins: `Unterstützung für das Laden von Plugins innerhalb der Anwendung aktivieren<br><br><span class="ttdesc">Plugins erweitern die Funktionalität für andere Plattformen/Spiele, um Erfolge zu verfolgen und Benachrichtigungen innerhalb der Anwendung anzuzeigen</span>`,
         loadplugin: "Ein Plugin von der Festplatte laden und in das Plugin-Verzeichnis der Anwendung extrahieren",
-        ratestconnection: "Verbindung zur RetroAchievements-API mit den angegebenen Zugangsdaten testen"
+        ratestconnection: "Verbindung zur RetroAchievements-API mit den angegebenen Zugangsdaten testen",
+        notifycard: `Erweitere die aktuelle Benachrichtigung mithilfe einer Tastenkombination zu einer "Kartenansicht"<br><br><span class="ttdesc">Die aktuelle Benachrichtigung bleibt auf dem Bildschirm pausiert, bis die festgelegte Tastenkombination erneut gedrückt wird</span><br><br><span class="ttdesc">Diese Option ist nur verfügbar, wenn <span class="hl">Maximale Anzahl an Benachrichtigungen</span> auf 1 gesetzt ist</span>`,
+        notifycardshortcut: `Lege die Tastenkombination fest, mit der die aktuelle Benachrichtigung zu einer "Kartenansicht" erweitert oder eine aktive Benachrichtigungskarte geschlossen wird`,
+        notifycardclick: `Ermöglichen, die Benachrichtigung anzuklicken, um sie zu einer "Kartenansicht" zu erweitern oder eine aktive Benachrichtigungskarte durch Klicken auf die Tastenkombination-Schaltfläche zu schließen<br><br><span class="ttdesc">Wenn Benachrichtigungen Mausklicks akzeptieren, während sie über einem aktiven Spiel angezeigt werden, kann dies verhindern, dass Klicks im Spielfenster registriert werden</span>`,
+        notifycardprogresslblfontcolor: "Lege die Textfarbe der Bezeichnung für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte fest",
+        notifycardprogressnumfontcolor: "Lege die Farbe des Prozentwerts für den Gesamtfortschritt der Erfolge innerhalb der Benachrichtigungskarte fest",
+        notifycardshortcutbtncolor: "Lege die Hintergrundfarbe der Tastenkombination-Schaltfläche innerhalb der Benachrichtigungskarte fest",
+        notifycardshortcutbtnkeycolor: "Lege die Hintergrundfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest",
+        notifycardshortcutbtnfontcolor: "Lege die Schriftfarbe der auf der Tastenkombination-Schaltfläche angezeigten Tastaturtasten innerhalb der Benachrichtigungskarte fest",
+        notifycardcustomkeys: "Die auf der Benachrichtigungskarte angezeigten Tastaturtasten durch benutzerdefinierte Bilder ersetzen",
+        notifycardcombolen: "Die Anzahl der Bilder festlegen, die anstelle der standardmäßigen Tastaturtasten auf der Benachrichtigungskarte angezeigt werden",
+        notifycardkeyimg1: "Eine Bilddatei laden, die als erste Taste auf der Benachrichtigungskarte angezeigt wird",
+        notifycardkeyimg2: "Eine Bilddatei laden, die als zweite Taste auf der Benachrichtigungskarte angezeigt wird",
+        notifycardkeyimg3: "Eine Bilddatei laden, die als dritte Taste auf der Benachrichtigungskarte angezeigt wird"
     },
     update: {
         updateavailable: "Update verfügbar",

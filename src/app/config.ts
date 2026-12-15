@@ -58,10 +58,12 @@ export const customfilekeys = [
     "sounddir",
     "soundfile",
     "percentbadgeimg",
-    "iconborderimg"
+    "iconborderimg",
+    "notifycardkeyimg"
 ].flatMap(id => {
     if (id === "percentbadgeimg") return ["bronze","silver","gold"].flatMap(type => [`${id}${type}`,`ss${id}${type}`])
     if (id === "iconborderimg") return ["bronze","silver"].map(type => `${id}${type}`).concat(id)
+    if (id === "notifycardkeyimg") return [1,2,3].map(n => `${id}${n}`)
     
     return [id]
 })
@@ -72,6 +74,7 @@ export const shortcutkeys = new Map<string,boolean>([
     ["statwin",false],
     ["gametimerwin",false],
     ["replaynotify",false],
+    ["notifycard",false],
     ["customtrigger",true]
 ])
 
@@ -274,6 +277,7 @@ export const sanconfig = {
                 nowtrackingscale: 100,
                 nowtrackingpos: "bottomright",
                 shortcuts: false,
+                steamss: false,
                 screenshots: "off",
                 ssmode: "screen",
                 hdrmode: false,
@@ -395,6 +399,9 @@ export const sanconfig = {
                 uimode: "advanced",
                 setplat: true,
                 plugins: false,
+                notifycard: false,
+                notifycardshortcut: "CTRL+SHIFT+P",
+                notifycardclick: false,
                 customisation: {
                     main: {} as Customisation,
                     semi: {} as Customisation,
@@ -549,7 +556,18 @@ export const sanconfig = {
                 customtextunlockmsg: "",
                 customtexttitle: "",
                 customtextdesc: "",
+                customtextnotifycardprogresslbl: "",
                 scrollrepeat: 1,
+                notifycardprogresslblfontcolor: "#ffffff",
+                notifycardprogressnumfontcolor: "#ffffff",
+                notifycardshortcutbtncolor: "#bbbbbb",
+                notifycardshortcutbtnkeycolor: "#dddddd",
+                notifycardshortcutbtnfontcolor: "#161616",
+                notifycardcustomkeys: false,
+                notifycardcombolen: "3",
+                notifycardkeyimg1: sanhelper.setfilepath("img","keys/_ctrl.svg"),
+                notifycardkeyimg2: sanhelper.setfilepath("img","keys/_shift.svg"),
+                notifycardkeyimg3: sanhelper.setfilepath("img","keys/p.svg"),
                 usertheme: [] as UserTheme[]
             }
 

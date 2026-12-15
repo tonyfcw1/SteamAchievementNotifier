@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Porcentagem desbloqueada/total"
         },
         customtextvarsset: "Nome do conjunto de conquistas",
-        customtextvarsplat: `Mensagem "$gamecomplete"`
+        customtextvarsplat: `Mensagem "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progresso total das conquistas"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Modo de Excesso de Texto",
                 ellipsis: "Reticências",
                 scroll: "Rolagem",
-                setplat: "Notificações de 100% de conclusão"
+                setplat: "Notificações de 100% de conclusão",
+                notifycard: "Cartões de Notificação",
+                notifycardshortcut: "Atalho do Cartão",
+                notifycardclick: "Aceitar cliques do mouse"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Mídia",
             content: {
+                steamss: "Captura de tela do Steam",
                 screenshots: "Tipo de mídia",
                 off: "Desativado",
                 ssonly: "Apenas Captura de Tela",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Mensagem de desbloqueio",
                 customtexttitle: "Título da conquista",
                 customtextdesc: "Descrição da conquista",
+                customtextnotifycardprogresslbl: "Rótulo de Progresso do Cartão",
                 scrollrepeat: "Repetição da Rolagem"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Escala da Sombra da Fonte",
                 fontshadowx: "Deslocamento Horizontal",
                 fontshadowy: "Deslocamento Vertical",
-                decorationshadow: "Sombra da decoração"
+                decorationshadow: "Sombra da decoração",
+                notifycardprogresslblfontcolor: "Rótulo de Progresso do Cartão",
+                notifycardprogressnumfontcolor: "Porcentagem de Progresso do Cartão",
+                notifycardshortcutbtncolor: "Cor do Botão do Cartão",
+                notifycardshortcutbtnkeycolor: "Cor das Teclas do Cartão",
+                notifycardshortcutbtnfontcolor: "Cor da Fonte do Cartão"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "Raridade",
                 showhiddenicon: "Mostrar Ícone Oculto",
                 hiddenicon: "Ícone Oculto",
-                replacelogo: "Substituir Logo"
+                replacelogo: "Substituir Logo",
+                notifycardcustomkeys: "Teclas personalizadas do cartão",
+                notifycardcombolen: "Tamanho da combinação",
+                notifycardkeyimg1: "Imagem da combinação 1",
+                notifycardkeyimg2: "Imagem da combinação 2",
+                notifycardkeyimg3: "Imagem da combinação 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `Defina a posição da notificação de rastreamento`,
         shortcuts: "Acionar uma Notificação de Teste por meio de um atalho de teclado. Os atalhos podem ser personalizados para cada tipo de notificação",
         noiconcache: `Desativa o cache de ícones de conquistas ao iniciar os jogos.<br><br><span class="ttdesc">Isso pode melhorar bastante o desempenho do aplicativo ao iniciar os jogos e também pode resolver problemas de rastreamento com jogos que têm um grande número de conquistas. No entanto, em casos raros, desativar o cache de ícones pode resultar na ausência de ícones de conquistas nas notificações</span>`,
+        steamss: "Tirar uma captura de tela do Steam quando uma conquista for desbloqueada",
         screenshots: "Selecionar o tipo de Mídia Adicional a ser criada quando uma notificação for exibida",
         monitors: "O monitor que será capturado ao tirar a captura de tela",
         hdrmode: `Capturar capturas de tela usando um método compatível com monitores que utilizam Alto Alcance Dinâmico (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Definir uma mensagem personalizada a ser exibida dentro do elemento Mensagem de desbloqueio<br><br><span class="ttdesc">Esta opção ficará oculta quando Personalizador > Predefinição > Elementos de notificação > Mensagem de desbloqueio estiver desativado</span>`,
         customtexttitle: `Definir uma mensagem personalizada a ser exibida dentro do elemento Título da conquista<br><br><span class="ttdesc">Esta opção ficará oculta quando Personalizador > Predefinição > Elementos de notificação > Título da conquista estiver desativado</span>`,
         customtextdesc: `Definir uma mensagem personalizada a ser exibida dentro da Descrição da conquista<br><br><span class="ttdesc">Esta opção ficará oculta quando Personalizador > Predefinição > Elementos de notificação > Descrição da conquista estiver desativado</span>`,
+        customtextnotifycardprogresslbl: `Defina uma mensagem personalizada para ser exibida como rótulo do progresso total das conquistas no cartão de notificação<br><br><span class="ttdesc">Esta opção ficará oculta quando Configurações > Notificações > Cartões de Notificação estiver desativado</span>`,
         notifylinemode: "Define o número máximo de linhas de texto a serem exibidas nas notificações",
         notifyoverflow: "Define o comportamento do texto excedente nas notificações",
         scrollrepeat: `Define quantas vezes o texto excedente será rolado enquanto a notificação estiver na tela<br><br><span class="ttdesc">A velocidade da rolagem depende do Tempo de Exibição, mas valores mais altos de repetição podem não ser adequados para todas as predefinições</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Selecione o subtipo de notificação de <span class="hl">100%</span> para personalizar<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jogo</span>: A notificação exibida quando todas as conquistas do jogo são desbloqueadas</li><li><span class="hl">Conjunto</span>: A notificação exibida quando todas as conquistas de um único conjunto são desbloqueadas</li></ul></span>`,
         plugins: `Ativar o suporte ao carregamento de plugins dentro do aplicativo<br><br><span class="ttdesc">Os plugins ampliam as funcionalidades para outras plataformas/jogos, permitindo acompanhar conquistas e exibir notificações dentro do aplicativo</span>`,
         loadplugin: "Carregar um plugin do disco e extraí-lo para o diretório de plugins do aplicativo",
-        ratestconnection: "Testar a conexão com a API do RetroAchievements usando as credenciais fornecidas"
+        ratestconnection: "Testar a conexão com a API do RetroAchievements usando as credenciais fornecidas",
+        notifycard: `Expanda a notificação atual para uma visualização em formato de "cartão" usando um atalho de teclado<br><br><span class="ttdesc">A notificação atual ficará pausada na tela até que o atalho de teclado especificado seja pressionado novamente</span><br><br><span class="ttdesc">Esta opção só estará disponível quando <span class="hl">Máximo de Notificações</span> estiver definido como 1</span>`,
+        notifycardshortcut: `Especifique o atalho de teclado usado para expandir a notificação atual para uma visualização em formato de "cartão" ou fechar um cartão de notificação ativo`,
+        notifycardclick: `Permitir clicar na notificação para expandi-la em uma visualização de "cartão" ou fechar um cartão de notificação ativo clicando no botão de atalho<br><br><span class="ttdesc">Permitir que as notificações aceitem cliques do mouse enquanto estiverem posicionadas sobre um jogo ativo pode impedir que os cliques sejam registrados na janela do jogo</span>`,
+        notifycardprogresslblfontcolor: "Defina a cor do texto do rótulo do progresso total das conquistas no cartão de notificação",
+        notifycardprogressnumfontcolor: "Defina a cor da porcentagem do progresso total das conquistas no cartão de notificação",
+        notifycardshortcutbtncolor: "Defina a cor de fundo do botão de atalho no cartão de notificação",
+        notifycardshortcutbtnkeycolor: "Defina a cor de fundo das teclas exibidas dentro do botão de atalho no cartão de notificação",
+        notifycardshortcutbtnfontcolor: "Defina a cor da fonte das teclas exibidas dentro do botão de atalho no cartão de notificação",
+        notifycardcustomkeys: "Substituir as teclas do teclado exibidas no cartão de notificação por imagens personalizadas",
+        notifycardcombolen: "Definir o número de imagens que serão exibidas no lugar das teclas padrão do teclado no cartão de notificação",
+        notifycardkeyimg1: "Carregar um arquivo de imagem para exibi-lo como a primeira tecla no cartão de notificação",
+        notifycardkeyimg2: "Carregar um arquivo de imagem para exibi-lo como a segunda tecla no cartão de notificação",
+        notifycardkeyimg3: "Carregar um arquivo de imagem para exibi-lo como a terceira tecla no cartão de notificação"
     },
     update: {
         updateavailable: "Atualização disponível",

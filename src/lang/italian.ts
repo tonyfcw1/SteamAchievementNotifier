@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Percentuale sbloccata/totale"
         },
         customtextvarsset: "Nome del set di achievement",
-        customtextvarsplat: `Messaggio "$gamecomplete"`
+        customtextvarsplat: `Messaggio "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Avanzamento totale degli achievement"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Modalità di overflow",
                 ellipsis: "Puntini di sospensione",
                 scroll: "Scorrimento",
-                setplat: "Notifiche di completamento al 100%"
+                setplat: "Notifiche di completamento al 100%",
+                notifycard: "Schede di notifica",
+                notifycardshortcut: "Scorciatoia scheda",
+                notifycardclick: "Accetta clic del mouse"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Media",
             content: {
+                steamss: "Screenshot di Steam",
                 screenshots: "Tipo di media",
                 off: "Spento",
                 ssonly: "Solo screenshot",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Messaggio di sblocco",
                 customtexttitle: "Titolo dell'obiettivo",
                 customtextdesc: "Descrizione dell'obiettivo",
+                customtextnotifycardprogresslbl: "Etichetta avanzamento scheda",
                 scrollrepeat: "Ripetizione dello scorrimento"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Scala Ombra Carattere",
                 fontshadowx: "Offset Orizzontale",
                 fontshadowy: "Offset Verticale",
-                decorationshadow: "Ombra decorazione"
+                decorationshadow: "Ombra decorazione",
+                notifycardprogresslblfontcolor: "Etichetta avanzamento scheda",
+                notifycardprogressnumfontcolor: "Percentuale avanzamento scheda",
+                notifycardshortcutbtncolor: "Colore pulsante scheda",
+                notifycardshortcutbtnkeycolor: "Colore tasti scheda",
+                notifycardshortcutbtnfontcolor: "Colore carattere scheda"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "Rarità",
                 showhiddenicon: "Mostra Icona Nascosta",
                 hiddenicon: "Icona Nascosta",
-                replacelogo: "Sostituisci Logo"
+                replacelogo: "Sostituisci Logo",
+                notifycardcustomkeys: "Tasti personalizzati della scheda",
+                notifycardcombolen: "Lunghezza della combinazione",
+                notifycardkeyimg1: "Immagine combinazione 1",
+                notifycardkeyimg2: "Immagine combinazione 2",
+                notifycardkeyimg3: "Immagine combinazione 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingpos: `Imposta la posizione della notifica di tracciamento`,
         shortcuts: "Attiva una notifica di prova tramite una scorciatoia da tastiera. Le scorciatoie possono essere personalizzate per ogni tipo di notifica",
         noiconcache: `Disabilita la cache delle icone dei traguardi durante l'avvio dei giochi.<br><br><span class="ttdesc">Ciò può migliorare notevolmente le prestazioni dell'app durante l'avvio dei giochi e risolvere anche problemi di tracciamento con giochi che hanno un gran numero di traguardi. Tuttavia, in casi rari, disabilitare la cache delle icone può comportare la mancanza di icone di traguardi nelle notifiche</span>`,
+        steamss: "Scatta uno screenshot di Steam quando viene sbloccato un obiettivo",
         screenshots: "Seleziona il tipo di media aggiuntivo da creare quando viene visualizzata una notifica",
         monitors: "Il monitor che verrà catturato durante la creazione dello screenshot",
         hdrmode: `Scatta screenshot utilizzando un metodo compatibile con i monitor che utilizzano l'High Dynamic Range (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Imposta un messaggio personalizzato da visualizzare all'interno dell'elemento Messaggio di sblocco<br><br><span class="ttdesc">Questa opzione sarà nascosta quando Personalizzatore > Preimpostazione > Elementi di notifica > Messaggio di sblocco è disabilitato</span>`,
         customtexttitle: `Imposta un messaggio personalizzato da visualizzare all'interno dell'elemento Titolo dell'obiettivo<br><br><span class="ttdesc">Questa opzione sarà nascosta quando Personalizzatore > Preimpostazione > Elementi di notifica > Titolo dell'obiettivo è disabilitato</span>`,
         customtextdesc: `Imposta un messaggio personalizzato da visualizzare all'interno dell'elemento Descrizione dell'obiettivo<br><br><span class="ttdesc">Questa opzione sarà nascosta quando Personalizzatore > Preimpostazione > Elementi di notifica > Descrizione dell'obiettivo è disabilitato</span>`,
+        customtextnotifycardprogresslbl: `Imposta un messaggio personalizzato da visualizzare come etichetta per l'avanzamento totale degli achievement all'interno della scheda di notifica<br><br><span class="ttdesc">Questa opzione sarà nascosta quando Impostazioni > Notifiche > Schede di notifica è disattivata</span>`,
         notifylinemode: "Imposta il numero massimo di righe di testo da visualizzare nelle notifiche",
         notifyoverflow: "Imposta il comportamento del testo in overflow all'interno delle notifiche",
         scrollrepeat: `Imposta quante volte il testo in overflow scorrerà mentre la notifica è visualizzata sullo schermo<br><br><span class="ttdesc">La velocità di scorrimento dipende dal tempo di visualizzazione, ma valori di ripetizione più elevati potrebbero non essere adatti a tutte le preimpostazioni</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Seleziona il sottotipo di notifica <span class="hl">100%</span> da personalizzare<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Gioco</span>: La notifica visualizzata quando vengono sbloccati tutti gli obiettivi del gioco</li><li><span class="hl">Set</span>: La notifica visualizzata quando vengono sbloccati tutti gli obiettivi di un singolo set</li></ul></span>`,
         plugins: `Abilita il supporto per il caricamento dei plugin nell'applicazione<br><br><span class="ttdesc">I plugin estendono le funzionalità dell'applicazione consentendo di monitorare gli achievement e visualizzare notifiche per altre piattaforme e giochi</span>`,
         loadplugin: "Carica un plugin dal disco ed estrailo nella directory dei plugin dell'applicazione",
-        ratestconnection: "Verifica la connessione all'API di RetroAchievements con le credenziali fornite"
+        ratestconnection: "Verifica la connessione all'API di RetroAchievements con le credenziali fornite",
+        notifycard: `Espandi la notifica corrente in una visualizzazione a "scheda" utilizzando una scorciatoia da tastiera<br><br><span class="ttdesc">La notifica corrente verrà messa in pausa sullo schermo finché la scorciatoia da tastiera specificata non verrà premuta nuovamente</span><br><br><span class="ttdesc">Questa opzione sarà disponibile solo quando <span class="hl">Numero massimo di notifiche</span> è impostato su 1</span>`,
+        notifycardshortcut: `Specifica la scorciatoia da tastiera utilizzata per espandere la notifica corrente in una visualizzazione a "scheda" o per chiudere una scheda di notifica attiva`,
+        notifycardclick: `Consenti di fare clic sulla notifica per espanderla in una visualizzazione a "scheda" oppure di chiudere una scheda di notifica attiva facendo clic sul pulsante della scorciatoia<br><br><span class="ttdesc">Consentire alle notifiche di ricevere clic del mouse mentre si trovano sopra un gioco attivo potrebbe impedire la registrazione dei clic all'interno della finestra del gioco</span>`,
+        notifycardprogresslblfontcolor: "Imposta il colore dell'etichetta di testo per l'avanzamento totale degli achievement all'interno della scheda di notifica",
+        notifycardprogressnumfontcolor: "Imposta il colore della percentuale di avanzamento totale degli achievement all'interno della scheda di notifica",
+        notifycardshortcutbtncolor: "Imposta il colore di sfondo del pulsante di scelta rapida all'interno della scheda di notifica",
+        notifycardshortcutbtnkeycolor: "Imposta il colore di sfondo dei tasti della tastiera visualizzati all'interno del pulsante di scelta rapida nella scheda di notifica",
+        notifycardshortcutbtnfontcolor: "Imposta il colore del testo dei tasti della tastiera visualizzati all'interno del pulsante di scelta rapida nella scheda di notifica",
+        notifycardcustomkeys: "Sostituisci i tasti visualizzati nella scheda di notifica con immagini personalizzate",
+        notifycardcombolen: "Imposta il numero di immagini da visualizzare al posto dei tasti predefiniti nella scheda di notifica",
+        notifycardkeyimg1: "Carica un file immagine da visualizzare come primo tasto nella scheda di notifica",
+        notifycardkeyimg2: "Carica un file immagine da visualizzare come secondo tasto nella scheda di notifica",
+        notifycardkeyimg3: "Carica un file immagine da visualizzare come terzo tasto nella scheda di notifica"
     },
     update: {
         updateavailable: "Aggiornamento disponibile",

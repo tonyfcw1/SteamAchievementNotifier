@@ -188,7 +188,8 @@ export const translations = {
             totalpercent: "Pourcentage débloqué/total"
         },
         customtextvarsset: "Nom de l'ensemble de succès",
-        customtextvarsplat: `Message "$gamecomplete"`
+        customtextvarsplat: `Message "$gamecomplete"`,
+        customtextnotifycardprogresslbl: "Progression totale des succès"
     },
     app: {
         content: {
@@ -248,7 +249,10 @@ export const translations = {
                 notifyoverflow: "Mode de débordement",
                 ellipsis: "Points de suspension",
                 scroll: "Défilement",
-                setplat: "Notifications de complétion à 100 %"
+                setplat: "Notifications de complétion à 100 %",
+                notifycard: "Cartes de notification",
+                notifycardshortcut: "Raccourci de la carte",
+                notifycardclick: "Accepter les clics de souris"
             }
         },
         games: {
@@ -265,6 +269,7 @@ export const translations = {
         media: {
             title: "Médias",
             content: {
+                steamss: "Capture d’écran Steam",
                 screenshots: "Type de média",
                 off: "Désactivé",
                 ssonly: "Capture d’écran uniquement",
@@ -435,6 +440,7 @@ export const translations = {
                 customtextunlockmsg: "Message de déverrouillage",
                 customtexttitle: "Titre du succès",
                 customtextdesc: "Description du succès",
+                customtextnotifycardprogresslbl: "Libellé de progression de la carte",
                 scrollrepeat: "Répétition du défilement"
             }
         },
@@ -521,7 +527,12 @@ export const translations = {
                 fontshadowscale: "Échelle de l'Ombre de la Police",
                 fontshadowx: "Décalage Horizontal",
                 fontshadowy: "Décalage Vertical",
-                decorationshadow: "Ombre de décoration"
+                decorationshadow: "Ombre de décoration",
+                notifycardprogresslblfontcolor: "Libellé de progression de la carte",
+                notifycardprogressnumfontcolor: "Pourcentage de progression de la carte",
+                notifycardshortcutbtncolor: "Couleur du bouton de la carte",
+                notifycardshortcutbtnkeycolor: "Couleur des touches de la carte",
+                notifycardshortcutbtnfontcolor: "Couleur de la police de la carte"
             }
         },
         icons: {
@@ -554,7 +565,15 @@ export const translations = {
                 rarity: "Rareté",
                 showhiddenicon: "Afficher l'Icône Masquée",
                 hiddenicon: "Icône Masquée",
-                replacelogo: "Remplacer le logo"
+                replacelogo: "Remplacer le logo",
+                notifycardcustomkeys: "Touches personnalisées de la carte",
+                notifycardcombolen: "Longueur de la combinaison",
+                notifycardkeyimg1: "Image de la combinaison 1",
+                notifycardkeyimg2: "Image de la combinaison 2",
+                notifycardkeyimg3: "Image de la combinaison 3",
+                1: "1",
+                2: "2",
+                3: "3"
             }
         },
         position: {
@@ -674,6 +693,7 @@ export const translations = {
         nowtrackingscale: `Définir la taille de la notification de suivi`,
         shortcuts: "Déclenche une notification de test via un raccourci clavier. Les raccourcis peuvent être personnalisés pour chaque type de notification",
         noiconcache: `Désactive le cache des icônes de succès lors du lancement des jeux.<br><br><span class="ttdesc">Cela peut grandement améliorer les performances de l'application lors du lancement des jeux et résoudre également les problèmes de suivi avec les jeux comportant un grand nombre de succès. Cependant, dans de rares cas, la désactivation du cache des icônes peut entraîner l'absence d'icônes de succès dans les notifications</span>`,
+        steamss: "Prendre une capture d'écran Steam lorsqu'un succès est déverrouillé",
         screenshots: "Sélectionnez le type de média supplémentaire à créer lorsqu'une notification est affichée",
         monitors: "L'écran qui sera capturé lors de la prise de capture d'écran",
         hdrmode: `Prendre des captures d'écran en utilisant une méthode compatible avec les moniteurs utilisant la plage dynamique élevée (HDR)`,
@@ -922,6 +942,7 @@ export const translations = {
         customtextunlockmsg: `Définir un message personnalisé à afficher dans l’élément Message de déverrouillage<br><br><span class="ttdesc">Cette option sera masquée lorsque Personnalisation > Préréglage > Éléments de notification > Message de déverrouillage est désactivé</span>`,
         customtexttitle: `Définir un message personnalisé à afficher dans l’élément Titre du succès<br><br><span class="ttdesc">Cette option sera masquée lorsque Personnalisation > Préréglage > Éléments de notification > Titre du succès est désactivé</span>`,
         customtextdesc: `Définir un message personnalisé à afficher dans l’élément Description du succès<br><br><span class="ttdesc">Cette option sera masquée lorsque Personnalisation > Préréglage > Éléments de notification > Description du succès est désactivé</span>`,
+        customtextnotifycardprogresslbl: `Définissez un message personnalisé à afficher comme libellé de la progression totale des succès dans la carte de notification<br><br><span class="ttdesc">Cette option sera masquée lorsque Paramètres > Notifications > Cartes de notification est désactivé</span>`,
         notifylinemode: "Définir le nombre maximal de lignes de texte à afficher dans les notifications",
         notifyoverflow: "Définir le comportement du texte qui dépasse l'espace disponible dans les notifications",
         scrollrepeat: `Définir le nombre de fois que le texte excédentaire défile pendant que la notification est affichée à l'écran<br><br><span class="ttdesc">La vitesse de défilement dépend de la durée d'affichage, mais des valeurs de répétition plus élevées peuvent ne pas convenir à tous les préréglages</span>`,
@@ -929,7 +950,20 @@ export const translations = {
         platsubtype: `Sélectionnez le sous-type de notification <span class="hl">100%</span> à personnaliser<br><br><span class="ttdesc" nostar><ul><li><span class="hl">Jeu</span> : La notification affichée lorsque tous les succès du jeu sont débloqués</li><li><span class="hl">Série</span> : La notification affichée lorsque tous les succès d'une seule série sont débloqués</li></ul></span>`,
         plugins: `Activer la prise en charge du chargement de plugins dans l'application<br><br><span class="ttdesc">Les plugins étendent les fonctionnalités à d'autres plateformes/jeux afin de suivre les succès et d'afficher des notifications dans l'application</span>`,
         loadplugin: "Charger un plugin depuis le disque et l'extraire dans le répertoire des plugins de l'application",
-        ratestconnection: "Tester la connexion à l'API RetroAchievements avec les identifiants fournis"
+        ratestconnection: "Tester la connexion à l'API RetroAchievements avec les identifiants fournis",
+        notifycard: `Développez la notification actuelle en une vue sous forme de "carte" à l'aide d'un raccourci clavier<br><br><span class="ttdesc">La notification actuelle restera figée à l'écran jusqu'à ce que le raccourci clavier spécifié soit à nouveau utilisé</span><br><br><span class="ttdesc">Cette option sera uniquement disponible lorsque <span class="hl">Nombre maximal de notifications</span> est défini sur 1</span>`,
+        notifycardshortcut: `Définissez le raccourci clavier permettant de développer la notification actuelle en une vue sous forme de "carte" ou de fermer une carte de notification active`,
+        notifycardclick: `Permettre de cliquer sur la notification pour l'agrandir en vue "carte" ou de fermer une carte de notification active en cliquant sur le bouton de raccourci<br><br><span class="ttdesc">Autoriser les notifications à accepter les clics de souris lorsqu'elles sont affichées au-dessus d'un jeu actif peut empêcher les clics d'être enregistrés dans la fenêtre du jeu</span>`,
+        notifycardprogresslblfontcolor: "Définissez la couleur du texte du libellé de la progression totale des succès dans la carte de notification",
+        notifycardprogressnumfontcolor: "Définissez la couleur du pourcentage de progression totale des succès dans la carte de notification",
+        notifycardshortcutbtncolor: "Définissez la couleur d'arrière-plan du bouton de raccourci dans la carte de notification",
+        notifycardshortcutbtnkeycolor: "Définissez la couleur d'arrière-plan des touches du clavier affichées dans le bouton de raccourci de la carte de notification",
+        notifycardshortcutbtnfontcolor: "Définissez la couleur du texte des touches du clavier affichées dans le bouton de raccourci de la carte de notification",
+        notifycardcustomkeys: "Remplacer les touches du clavier affichées sur la carte de notification par des images personnalisées",
+        notifycardcombolen: "Définir le nombre d'images à afficher à la place des touches du clavier par défaut sur la carte de notification",
+        notifycardkeyimg1: "Charger un fichier image à afficher comme première touche sur la carte de notification",
+        notifycardkeyimg2: "Charger un fichier image à afficher comme deuxième touche sur la carte de notification",
+        notifycardkeyimg3: "Charger un fichier image à afficher comme troisième touche sur la carte de notification"
     },
     update: {
         updateavailable: "Mise à jour disponible",

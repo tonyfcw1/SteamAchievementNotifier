@@ -50,6 +50,7 @@ const noreload = (elem: HTMLElement) => {
 
 const deps = new Map<string,(string | null)[][]>([
     ["keypressrs",[
+        ["steamss",null],
         ["customtrigger","notifications"]
     ]],
     ["hdr",[
@@ -654,7 +655,7 @@ export const sanhelper = {
         elem.removeAttribute("novalue")
 
         const { type } = sanhelper
-        const key = config.get((keypath ? `${keypath}.` : "") + elem.id.replace(/\d/,""))
+        const key = config.get((keypath ? `${keypath}.` : "") + (elem.id.startsWith("notifycardkeyimg") ? elem.id : elem.id.replace(/\d/,"")))
         
         elem.onclick = () => {
             const attr = ["img","audio","dir","font","sanbak"].find(attr => elem.hasAttribute(attr))
@@ -1217,7 +1218,9 @@ export const sanhelper = {
     presskeys: (keys: (string | number)[]) => setTimeout(() => process.platform === "win32" ? sanhelper_rs.pressKeysWin32(keys as number[]) : sanhelper_rs.pressKeysLinux(keys as string[]),100),
     triggerkeypress: async (hotkeys: (string | number)[]) => {
         const { log } = await import("./log")
-        if (process.platform === "linux" && sanhelper.depsinstalled("keypressrs","notifications")) return log.write("WARN",`Unable to trigger keypress: "xdotool" dependency not installed`) // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        const missinglib = process.platform === "linux" && sanhelper_rs.depsInstalled("keypressrs") // The required lib is missing if `sanhelper.depsinstalled()` returns a non-empty string, so the value needs to be truthy to trigger the return
+        
+        if (missinglib) return log.write("WARN",`Unable to trigger keypress: "${missinglib}" dependency not installed`)
         if (!hotkeys?.length) return log.write("WARN",`No valid keys provided to trigger keypress/combo`)
 
         sanhelper.presskeys(hotkeys)
@@ -1549,25 +1552,29 @@ export const sanhelper = {
         return sanhelper_rs.removeAutostartRegKeys(version)
     },
     // "set"/"plat" notifications have no achievement title/description, so their `title`/`desc` are the translated strings
-    getnotifytext: async (notify: Notify): Promise<{ title: string, desc: string }> => {
+    getnotifytext: async (notify: Notify): Promise<{ title: string, desc: string, progresslbl: string }> => {
+        const progresslbl = (notify.customisation.usecustomtext && notify.customisation.customtextnotifycardprogresslbl) || await language.get("customtextnotifycardprogresslbl") as string
+        
         switch (notify.type) {
-            case "set": return { title: notify.setname || notify.name, desc: await language.get("setcomplete") as string }
-            case "plat": return { title: await language.get("gamecomplete") as string, desc: await language.get("gamecompletedesc") as string }
-            default: return { title: notify.name, desc: notify.desc }
+            case "set": return { title: notify.setname || notify.name, desc: await language.get("setcomplete") as string, progresslbl }
+            case "plat": return { title: await language.get("gamecomplete") as string, desc: await language.get("gamecompletedesc") as string, progresslbl }
+            default: return { title: notify.name, desc: notify.desc, progresslbl }
         }
     },
+    gettotalpercent: (notify: Notify) => `${notify.achnum?.totalpercent ?? (sanhelper.plattype(notify.type) ? 100 : 10)}%`,
     resolvevars: async (text: string,notify: Notify) => {
         const isplat = sanhelper.plattype(notify.type)
-        const { title, desc } = await sanhelper.getnotifytext(notify)
+        const { title, desc, progresslbl } = await sanhelper.getnotifytext(notify)
 
         const vars: Record<string,string> = {
             game: notify.gamename ?? "Game Title",
             title,
             desc,
+            progresslbl,
             percent: `${isplat ? "100" : Math.max(parseFloat(notify.percent.toFixed(1)),0.1)}%`,
             emulator: notify.emu ?? "Emulator",
             total: `${notify.achnum?.unlocked ?? (isplat ? 10 : 1)}/${notify.achnum?.total ?? 10}`,
-            totalpercent: `${notify.achnum?.totalpercent ?? (isplat ? 100 : 10)}%`
+            totalpercent: sanhelper.gettotalpercent(notify)
         }
         
         return text.replace(/\{(\w+)\}/g,(match,key) => key in vars ? vars[key] : match)
