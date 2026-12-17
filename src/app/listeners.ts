@@ -8,6 +8,7 @@ import { sanconfig } from "./config"
 import { language } from "./language"
 import { update } from "./update"
 import { gameart } from "./gameart"
+import { WebhookQueue, wantsScreenshot } from "./webhookQueue"
 import { screenshot } from "./screenshots"
 import { audio } from "./audio"
 import { resourceusage } from "./resourceusage"
@@ -981,6 +982,12 @@ export const listeners = {
             logo: "../img/gameicon.png"
         }
 
+        const webhookQueue = new WebhookQueue(message => log.write("INFO",message))
+        ipcMain.on("webhookscreenshotready",(id,path?: string) => {
+            // Only internal emits supply a numeric ID instead of an IPC event.
+            if (typeof id === "number") webhookQueue.finish(id,path)
+        })
+
         ipcMain.on("notify",async (event,notify: Notify,iswebview?: "customiser" | "sspreview" | null,monitorid?: number) => {
             const config = sanconfig.get()
             
@@ -992,6 +999,8 @@ export const listeners = {
 
                 return
             }
+
+            if (!iswebview && wantsScreenshot(config.store,notify)) webhookQueue.start(notify.id,config.get("ssdelay"))
 
             if (!notify.istestnotification && config.get("exportachdata")) {
                 const achdata = path.join(sanhelper.appdata,"achdata.json")
@@ -1015,6 +1024,7 @@ export const listeners = {
             config.get("notifymax") > 1 && (notify.customisation = { ...notify.customisation, scale: config.get("customisation.main.scale") as number }) // Set all notifications to use the same scaling when Max Notifications > 1
 
             const { preset } = notify.customisation
+            if (preset === "os" || !notify.customisation.ssenabled) webhookQueue.finish(notify.id)
 
             if (!iswebview) {
                 const wintypeobj = preset === "os" ? {
@@ -1121,7 +1131,7 @@ export const listeners = {
             }
 
             worker && worker.webContents.send("steam3id")
-            preset !== "os" && notify.customisation.ssenabled && await screenshot.configuresrc(notify,monitorid)
+            if (preset !== "os" && notify.customisation.ssenabled) await screenshot.configuresrc(notify,monitorid)
 
             win.webContents.send("queue",queue)
             checkifrunning(info,monitorid)
@@ -1624,7 +1634,12 @@ export const listeners = {
             ipcMain.emit("notify",null,notify,null,src)
         })
 
-        ipcMain.on("sendwebhook",(event,notify: Notify) => win.webContents.send("sendwebhook",notify,notify.ra ? gameid : appid))
+        ipcMain.on("sendwebhook",(event,notify: Notify) => {
+            const id = notify.ra ? gameid : appid
+            webhookQueue.request(notify.id,screenshotPath => {
+                if (!win.isDestroyed()) win.webContents.send("sendwebhook",notify,id,screenshotPath)
+            })
+        })
 
         let poswin: BrowserWindow | null = null
 

@@ -92,6 +92,7 @@ declare interface Config {
     webhookembedcolorrare: string,
     webhookembedcolorplat: string,
     webhookembedcolorset: string,
+    webhookscreenshot: boolean,
     webhookappid: boolean,
     // discord: {
     //     [key: string]: string,

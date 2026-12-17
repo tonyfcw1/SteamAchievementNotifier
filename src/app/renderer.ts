@@ -1127,7 +1127,7 @@ const embeds = async (notify: Notify,appid: number) => {
     }
 }
 
-ipcRenderer.on("sendwebhook",async (event,notify: Notify,appid: number) => {
+ipcRenderer.on("sendwebhook",async (event,notify: Notify,appid: number,screenshotPath?: string) => {
     const config = sanconfig.get()
     const { type } = notify
 
@@ -1136,7 +1136,9 @@ ipcRenderer.on("sendwebhook",async (event,notify: Notify,appid: number) => {
         notify.icon = ["jpg","jpeg"].map(ext => `.${ext}`).includes(path.extname(notify.icon)) ? notify.icon : sanhelper.setfilepath("img","ribbon.jpg") // Discord Webhooks only support JPG/JPEG
     }
 
-    config.get("webhooks") && sendwebhook(notify.type,config.get("webhookurl"),await embeds(notify,appid),notify.icon)
+    if (!config.get("webhooks")) return
+    const attach = config.get("webhookscreenshot") && !(notify.hidden && config.get("webhookspoilers"))
+    await sendwebhook(notify.type,config.get("webhookurl"),await embeds(notify,appid),notify.icon,attach ? screenshotPath : undefined)
 })
 
 ipcRenderer.on("suspendresume",async (event,suspended: boolean) => {

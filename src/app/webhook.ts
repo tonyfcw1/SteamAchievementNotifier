@@ -1,5 +1,6 @@
 import fs from "fs"
 import path from "path"
+import { postWebhook } from "./webhookUpload"
 import { log } from "./log"
 import { sanconfig } from "./config"
 import { __root, sanhelper } from "./sanhelper"
@@ -16,7 +17,7 @@ const setlaststatus = (statuscode?: string) => {
     webhooklaststatus.textContent = statuscode || "N/A"
 }
 
-export const sendwebhook = async (type: NotifyType,webhookurl: string,content: object,icon: string,userid?: string,avatarurl?: string) => {
+export const sendwebhook = async (type: NotifyType,webhookurl: string,content: object,icon: string,screenshotPath?: string,userid?: string,avatarurl?: string) => {
     const config = sanconfig.get()
     if (!config.get(`webhook${type}`)) return log.write("INFO",`"webhook${type}" not active in config - skipping...`)
 
@@ -31,20 +32,7 @@ export const sendwebhook = async (type: NotifyType,webhookurl: string,content: o
     }
 
     try {
-        const formdata = new FormData()
-
-        formdata.append("payload_json",JSON.stringify({
-            username: userid ? `<@${userid}>` : null,
-            avatar_url: avatarurl || null,
-            embeds: [content]
-        }))
-
-        formdata.append("file",new Blob([fs.readFileSync(icon)],{ type: `image/${path.extname(icon).replace(/^./,"")}` }),path.basename(icon))
-
-        const request = await fetch(webhookurl,{
-            method: "post",
-            body: formdata
-        })
+        const request = await postWebhook(webhookurl,content,icon,screenshotPath,message => log.write("WARN",message),userid,avatarurl)
 
         log.write("INFO",`Webhook status: ${request.status} ${request.statusText}`)
         status = request.status.toString()
@@ -108,26 +96,13 @@ export const webhookwrapper = async (elem: HTMLElement) => {
         ;[span,input].forEach(elem => elem.onclick = event => sanhelper.setcheckbox(config,event))
     })
 
-    const spoilers = document.querySelector(`.wrapper:has(> input#webhookspoilers)`)!
-    const spoilersspan = spoilers.querySelector("span") as HTMLSpanElement
-    const spoilersinput = spoilers.querySelector("input") as HTMLInputElement
-
-    spoilersspan.textContent = await language.get("webhookspoilers",["settings","notifications","content"])
-    sanhelper.getcheckbox(config,spoilersinput)
-    
-    const appid = document.querySelector(`.wrapper:has(> input#webhookappid)`)!
-    const appidspan = appid.querySelector("span") as HTMLSpanElement
-    const appidinput = appid.querySelector("input") as HTMLInputElement
-
-    appidspan.textContent = await language.get("webhookappid",["settings","notifications","content"])
-    sanhelper.getcheckbox(config,appidinput)
-
-    ;[
-        spoilersspan,
-        spoilersinput,
-        appidspan,
-        appidinput
-    ].forEach(elem => elem.onclick = event => sanhelper.setcheckbox(config,event))
+    for (const key of ["webhookspoilers","webhookscreenshot","webhookappid"]) {
+        const checkbox = document.getElementById(key) as HTMLInputElement
+        const label = checkbox.parentElement!.querySelector("span")!
+        label.textContent = await language.get(key,["settings","notifications","content"])
+        sanhelper.getcheckbox(config,checkbox)
+        for (const elem of [label,checkbox]) elem.onclick = event => sanhelper.setcheckbox(config,event)
+    }
 
     const laststatus = document.getElementById("webhooklaststatus")!
     const lslbl = laststatus.parentElement!.querySelector("span:first-child") as HTMLSpanElement

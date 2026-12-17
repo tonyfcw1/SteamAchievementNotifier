@@ -328,6 +328,7 @@ export const sanconfig = {
                 webhookembedcolorrare: `#${defaultcolors.primary.rare}`,
                 webhookembedcolorplat: `#${defaultcolors.primary.plat}`,
                 webhookembedcolorset: `#${defaultcolors.primary.set}`,
+                webhookscreenshot: false,
                 webhookappid: false,
                 // discord: {
                 //     userid: "",

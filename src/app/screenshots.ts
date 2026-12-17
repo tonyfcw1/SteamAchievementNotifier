@@ -142,7 +142,10 @@ export const screenshot = {
         try {
             const config = sanconfig.get()
             const screenshots = config.get("screenshots")
-            if (screenshots === "off") return
+            if (screenshots === "off") {
+                ipcMain.emit("webhookscreenshotready",notify.id)
+                return
+            }
 
             const sswinsobj = {
                 win: null,
@@ -206,7 +209,10 @@ export const screenshot = {
             sswins.set(notify.id,sswin)
 
             const { monitor } = screenshot.monitor(sswin.src)
-            if (!monitor) return log.write("ERROR",`Error configuring screenshot src: Could not locate monitor with id ${config.get("monitor")}, and no primary fallback found.\n\n${JSON.stringify(config.get("monitors"))}`)
+            if (!monitor) {
+                ipcMain.emit("webhookscreenshotready",notify.id)
+                return log.write("ERROR",`Error configuring screenshot src: Could not locate monitor with id ${config.get("monitor")}, and no primary fallback found.\n\n${JSON.stringify(config.get("monitors"))}`)
+            }
 
             const ssmode: "screen" | "window" = !notify.ra && config.get("ssmode") === "window" && sswin.windowtitle ? "window" : "screen"
             log.write("INFO",`Using "${ssmode}" mode for Screenshot (ssmode: "${config.get("ssmode")}" | windowtitle: "${sswin.windowtitle}")`)
@@ -282,7 +288,10 @@ export const screenshot = {
     capturesrc: async (ssconfig: ScreenshotConfig) => {
         const { config, notify, bounds, monitor, label, ssmode, srcpath, windowtitle } = ssconfig
         const sswin = sswins.get(notify.id)
-        if (!sswin) return log.write("WARN",`"sswin" not found for ID ${notify.id}`)
+        if (!sswin) {
+            ipcMain.emit("webhookscreenshotready",notify.id)
+            return log.write("WARN",`"sswin" not found for ID ${notify.id}`)
+        }
         
         if (config.get("hdrmode")) {
             let area: [number,number,number,number] | undefined
@@ -352,7 +361,10 @@ export const screenshot = {
             const sswintype = `${isss ? "Screenshot" : "Notification Image"}${ispreview ? " Preview" : ""} Window`
             
             // Screenshots are disabled in `ipcMain.on("notify")` event and shouldn't reach here anyway, but added as a logical fallback
-            if (!config.get(`customisation.${notify.type}.ssenabled`)) return log.write("INFO",`${type === "ss" ? "Screenshots" : "Notification Images"} disabled for "${notify.type}" type`)
+            if (!config.get(`customisation.${notify.type}.ssenabled`)) {
+                ipcMain.emit("webhookscreenshotready",notify.id)
+                return log.write("INFO",`${type === "ss" ? "Screenshots" : "Notification Images"} disabled for "${notify.type}" type`)
+            }
             
             const imgpath: string = path.join(config.get(`${isss ? "ov" : "img"}path`),await screenshot.rapath(notify,config.get("rauseemudir"))) as string
             const srcpath: string | null = isss ? (!ispreview ? screenshot.srcpath(notify.id) : sanhelper.setfilepath("img","santextlogobg.png")) : null
@@ -383,10 +395,16 @@ export const screenshot = {
             }
 
             const sswin = sswins.get(notify.id)
-            if (!sswin) return log.write("ERROR",`Error creating ${sswintype} for ID ${notify.id}: Entry not found in "sswins" Map`)
+            if (!sswin) {
+                ipcMain.emit("webhookscreenshotready",notify.id)
+                return log.write("ERROR",`Error creating ${sswintype} for ID ${notify.id}: Entry not found in "sswins" Map`)
+            }
 
             ipcMain.once(`${type}winready_${notify.id}`,async event => {
-                if (!sswin.win) return log.write("WARN",`Error sending ${isss ? `screenshot "src"` : "notification data"} for ID ${notify.id}: "${type}win" not found`)
+                if (!sswin.win) {
+                    ipcMain.emit("webhookscreenshotready",notify.id)
+                    return log.write("WARN",`Error sending ${isss ? `screenshot "src"` : "notification data"} for ID ${notify.id}: "${type}win" not found`)
+                }
 
                 if (isss) {
                     log.write("INFO",!ispreview ? `Sending "src" for ID ${notify.id}` : "Screenshot not taken for preview")
@@ -459,6 +477,7 @@ export const screenshot = {
                             dims
                         }
                     } catch (err) {
+                        ipcMain.emit("webhookscreenshotready",notify.id)
                         return log.write("ERROR",`Error creating ${sswintype} for ID ${notify.id} dimensions: ${err as Error}`)
                     }
                 }
@@ -466,7 +485,10 @@ export const screenshot = {
                 event.reply(`${type}winready_${notify.id}`,eventinfo)
 
                 !ispreview && type !== "ssonly" && ipcMain.once(`sscapture_${notify.id}`,async () => {
-                    if (!sswin?.win) return log.write("WARN",`${sswintype} for ID ${notify.id} was closed before image file could be written to "${imgpath}"`)
+                    if (!sswin?.win) {
+                        ipcMain.emit("webhookscreenshotready",notify.id)
+                        return log.write("WARN",`${sswintype} for ID ${notify.id} was closed before image file could be written to "${imgpath}"`)
+                    }
                     
                     try {
                         const ssimg = screenshot.sspathinfo(config,type,notify,info,imgpath)
@@ -477,6 +499,7 @@ export const screenshot = {
 
                         log.write("INFO",`${sswintype.replace(" Window","")} written to "${ssimg}" successfully`)
 
+                        if (type === "ss") ipcMain.emit("webhookscreenshotready",notify.id,ssimg)
                         addtosteam(notify,ssimg)
                     } catch (err) {
                         log.write("ERROR",`Error capturing screenshot for "${info.apiname}": ${err as Error}`)
@@ -488,8 +511,14 @@ export const screenshot = {
 
             const { monitor, display } = sswin.display ? { monitor: sswin.display, display: sswin.display } : screenshot.monitor(sswin.src) // Use the `sswin.display` fallback if it has been assigned in `capturesrc()`
 
-            if (!monitor) return log.write("ERROR",`Error configuring screenshot: Could not locate monitor with id ${config.get("monitor")}, and no primary fallback found.\n\n${JSON.stringify(config.get("monitors"))}`)
-            if (!display) return log.write("ERROR",`Error configuring screenshot: No display matches monitor id ${monitor.id}.\n\n${JSON.stringify(screen.getAllDisplays())}`)
+            if (!monitor) {
+                ipcMain.emit("webhookscreenshotready",notify.id)
+                return log.write("ERROR",`Error configuring screenshot: Could not locate monitor with id ${config.get("monitor")}, and no primary fallback found.\n\n${JSON.stringify(config.get("monitors"))}`)
+            }
+            if (!display) {
+                ipcMain.emit("webhookscreenshotready",notify.id)
+                return log.write("ERROR",`Error configuring screenshot: No display matches monitor id ${monitor.id}.\n\n${JSON.stringify(screen.getAllDisplays())}`)
+            }
 
             const offscreenpx = 10000
 
@@ -533,7 +562,10 @@ export const screenshot = {
             sswin.win.loadFile(path.join(__root,"dist","app",`${type.replace("only","")}win.html`))
             sanhelper.devmode && sanhelper.setdevtools(sswin.win)
 
-            sswin.win.once("closed",() => log.write("INFO",`${sswintype} for ID ${notify.id} closed`))
+            sswin.win.once("closed",() => {
+                if (!ispreview && type === "ss") ipcMain.emit("webhookscreenshotready",notify.id)
+                log.write("INFO",`${sswintype} for ID ${notify.id} closed`)
+            })
         } catch (err) {
             log.write("ERROR",err as Error)
             screenshot.clearsswin(notify.id)
@@ -548,6 +580,8 @@ export const screenshot = {
     //     ipcMain.emit("addtosteam",null,imgpath,Math.round(width),Math.round(height))
     // },
     clearsswin: (id: number) => {
+        // A successful overlay already resolved the job before cleanup.
+        ipcMain.emit("webhookscreenshotready",id)
         const sswin = sswins.get(id)
 
         try {
