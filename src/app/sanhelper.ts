@@ -836,7 +836,7 @@ export const sanhelper = {
             }
             
             settings.querySelectorAll(`
-                #settingscontent input:not([plugin]),
+                #settingscontent input:not([plugin],#icue-panel input),
                 #settingscontent .optbtn,
                 #settingscontent select,
                 #settingscontent .rect:not([plugin]),

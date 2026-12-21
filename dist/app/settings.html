@@ -185,6 +185,18 @@
                     <span></span>
                     <input type="checkbox" id="customtriggerusedisplaytime">
                 </div>
+                <section id="icue-panel" hidden>
+                    <label><span>Corsair iCUE</span><input type="checkbox" id="icue"></label>
+                    <div id="icue-options">
+                        <label><span></span><input type="text" list="icue-names" data-tier="main"></label>
+                        <label><span></span><input type="text" list="icue-names" data-tier="rare"></label>
+                        <label><span></span><input type="text" list="icue-names" data-tier="plat"></label>
+                        <datalist id="icue-names"></datalist>
+                        <small></small>
+                        <label><span></span><input type="checkbox" id="icuenowtracking"></label>
+                        <output aria-live="polite"></output>
+                    </div>
+                </section>
                 <div class="wrapper opt">
                     <span></span>
                     <input type="checkbox" id="webhooks">

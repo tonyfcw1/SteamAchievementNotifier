@@ -8,6 +8,9 @@
     "scripts": {
         "dev": "npx tsc && electron ./dist/app/app.js --ozone-platform=x11",
         "dev:tmp": "npm run dev -- --user-data-dir=./temp/steamachievementnotifierv2.0",
+        "icue:build": "dotnet publish tools/SAN.iCUE -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o tools/SAN.iCUE/bin/portable",
+        "icue:preview": "npm run icue:build && tsc && electron-builder --win --dir --x64 --publish never --config.directories.output=_release/icue-preview",
+        "icue:installer": "npm run icue:build && tsc && electron-builder --win=nsis --x64 --publish never --config tools/icue-installer.cjs",
         "win": "npx tsc --build --clean && npx tsc && electron-builder --win=nsis --x64",
         "win:beta": "npx tsc --build --clean && npx tsc && electron-builder --win=nsis --x64 --config beta.json",
         "linux": "npx tsc --build --clean && npx tsc && electron-builder --linux",
@@ -103,6 +106,13 @@
             }
         ],
         "win": {
+            "extraResources": [
+                {
+                    "from": "tools/SAN.iCUE/bin/portable",
+                    "to": "icue",
+                    "filter": ["SAN.iCUE.exe"]
+                }
+            ],
             "target": "nsis",
             "icon": "img/sanlogo.ico"
         },

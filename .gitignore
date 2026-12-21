@@ -11,6 +11,7 @@ deps/steamworks_build_instructions.md
 **/node_modules/
 temp/
 _release/
+/tools/CgSDK.x64_2015.dll
 _backup/
 _deps/
 notify/_template.html

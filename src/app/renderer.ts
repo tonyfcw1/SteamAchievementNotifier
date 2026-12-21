@@ -9,6 +9,7 @@ import { usertheme } from "./usertheme"
 import { language } from "./language"
 import { update } from "./update"
 import { sendwebhook } from "./webhook"
+import { initIcueSettings } from "./icueSettings"
 import { rasupported } from "./ra"
 import { monitors } from "./monitors"
 import { steam } from "./steam"
@@ -332,6 +333,7 @@ window.addEventListener("tabchanged",async ({ detail }: CustomEventInit) => {
     const settingscontent = document.querySelector("dialog[menu] #settingscontent")
 
     if (settingscontent) {
+        if (process.platform === "win32") initIcueSettings(settingscontent,config)
         settingscontent.querySelectorAll(`#settingscontent .opt > input[type="checkbox"], #settingscontent .opt > .sub > input[type="checkbox"]`).forEach(opt => sanhelper.getcheckbox(config,opt as HTMLInputElement,(opt as HTMLInputElement).parentElement?.hasAttribute("customisation") ? keypath : undefined))
         settingscontent.querySelectorAll(`#settingscontent .opt:has(input[type="checkbox"]) > *:not(button.iconbtn)`).forEach(opt => (opt as HTMLElement).onclick = (event: Event) => sanhelper.setcheckbox(config,event,(opt as HTMLInputElement).parentElement?.hasAttribute("customisation") ? keypath : undefined))
         settingscontent.querySelectorAll(`#settingscontent .opt > input[type="range"], #settingscontent .opt > select, #settingscontent .opt > input[type="text"][id^="testnotifycustomtext"]`).forEach(elem => sanhelper.setvalue(config,elem as HTMLInputElement,(elem as HTMLInputElement).parentElement!.hasAttribute("customisation") ? keypath : undefined))

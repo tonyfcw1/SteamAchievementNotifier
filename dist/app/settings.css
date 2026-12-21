@@ -162,6 +162,52 @@ dialog[menu] .contentwrapper > .wrapper#contentcontainer {
     background-color: var(--mediumgrey);
 }
 
+#icue-panel {
+    font-size: 0.7rem;
+    min-width: 0;
+}
+
+#icue-panel label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+#icue-panel:not(:has(#icue:checked)) #icue-options {
+    display: none;
+}
+
+#icue-options {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.6rem;
+    border-radius: 0.4rem;
+    background: var(--darkgrey);
+}
+
+#icue-options input[type="text"] {
+    width: 10rem;
+    max-width: 48vw;
+    text-align: left;
+    user-select: text;
+    background-color: var(--mediumgrey);
+    cursor: text;
+}
+
+#icue-options input[type="text"]:focus { outline: 1px solid var(--primary); }
+
+#icue-options :is(small,output) {
+    font-size: 0.65rem;
+    overflow-wrap: anywhere;
+    opacity: 0.85;
+}
+
+#icue-options output:empty { display: none; }
+#icue-options output[data-error] { color: #ffb685; }
+
 .opt {
     grid-template-columns: 1fr auto;
     grid-template-rows: 1fr;

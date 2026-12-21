@@ -9,6 +9,7 @@ import { language } from "./language"
 import { update } from "./update"
 import { gameart } from "./gameart"
 import { WebhookQueue, wantsScreenshot } from "./webhookQueue"
+import { IcueBridge } from "./icue"
 import { screenshot } from "./screenshots"
 import { audio } from "./audio"
 import { resourceusage } from "./resourceusage"
@@ -57,6 +58,24 @@ export const listeners = {
         log.write("INFO",sanhelperlog)
 
         fs.writeFileSync(path.join(logsdir,"sanhelperworker.log"),"")
+
+        const icue = process.platform === "win32" ? new IcueBridge(
+            path.join(app.isPackaged ? path.join(process.resourcesPath,"icue") : path.join(__root,"tools","SAN.iCUE","bin","portable"),"SAN.iCUE.exe"),
+            message => {
+                if (message.status === "error" || message.status === "skipped")
+                    log.write("WARN","[iCUE] " + JSON.stringify(message))
+                if (!win.isDestroyed() && ["profiles","error","playing","skipped"].includes(message.status))
+                    win.webContents.send("icue:status",message)
+            }
+        ) : undefined
+        if (icue) {
+            icue.sync(sanconfig.get().store)
+            ipcMain.on("icue:sync",event => {
+                if (event.sender === win.webContents) icue.sync(sanconfig.get().store,true)
+            })
+            app.once("before-quit",() => icue.close())
+            app.once("quit",() => icue.close())
+        }
 
         ipcMain.on("appusage",async event => event.reply("appusage",await resourceusage.app()))
         ipcMain.on("systemusage",async event => event.reply("systemusage",sanconfig.get().store.logresourceusage ? await resourceusage.system() : `Error: "logresourceusage" not enabled in config`))
@@ -403,7 +422,10 @@ export const listeners = {
 
                 const sendtrackinfo = async (gamename: string,gamearticon: string,gameartlibhero: string) => {
                     trackwin.webContents.send("gamename",await language.get("nowtracking"),gamename,gamearticon,gameartlibhero)
-                    shownotify(trackwin,bounds,false,config.get("nowtracking"))
+                    const settings = config.store
+                    shownotify(trackwin,bounds,false,settings.nowtracking)
+                    // The helper owns the 10-second timeout, independent of the card's fade-out.
+                    icue?.playTracking(settings)
     
                     return setTimeout(() => trackwin.webContents.send("trackwinclose"),4500)
                 }
@@ -1244,6 +1266,10 @@ export const listeners = {
 
             const config = sanconfig.get()
             const { type, notify, notify: { customisation }, options } = queue.splice(i,1)[0]
+            let stopLight: (() => void) | undefined
+            const startLight = () => {
+                stopLight = icue?.play(config.store,notify.type,customisation.displaytime)
+            }
 
             for (const queueobj of queue) {
                 queueobj.order -= 1
@@ -1276,6 +1302,8 @@ export const listeners = {
                 }))
 
                 notifywins.get(notify.id)!.show()
+                startLight()
+                notifywins.get(notify.id)!.once("close",() => stopLight?.())
             } else {
                 notifywins.set(notify.id,new BrowserWindow(options))
 
@@ -1405,7 +1433,10 @@ export const listeners = {
                     sanhelper.triggerkeypress(keypresses)
                 },((config.get(config.get("customtriggerusedisplaytime") ? `customisation.${notify.type}.displaytime` : "customtriggerdelay") as number) * 1000) + (config.get("customtriggerusedisplaytime") ? 1000 : 0))
     
-                ipcMain.once("notifyready",(event,res: Res) => {
+                // Scope readiness to this window. Screenshots and offscreen copies also send notifyready.
+                const onReady = (event: Electron.IpcMainEvent,res: Res) => {
+                    if (notifywin.isDestroyed() || event.sender !== notifywin.webContents) return
+                    ipcMain.off("notifyready",onReady)
                     const { msg, dims } = res
 
                     const preparewin = (win: BrowserWindow | null,isextwin?: boolean) => {
@@ -1447,8 +1478,14 @@ export const listeners = {
                     }
                     
                     preparewin(notifywin as BrowserWindow)
+                    startLight()
                     extwin && [(offscreenwin as BrowserWindow),extwin].forEach(win => preparewin(win,true))
                     ipcMain.emit(`offscreenready_${notify.id}`)
+                }
+                ipcMain.on("notifyready",onReady)
+                notifywin.once("closed",() => {
+                    ipcMain.off("notifyready",onReady)
+                    stopLight?.()
                 })
             }
 
@@ -1476,6 +1513,7 @@ export const listeners = {
             })()
 
             const notifyfinished = (id: number) => {
+                stopLight?.()
                 notifywin instanceof BrowserWindow ? notifywin.webContents.send("notifyfinished",id) : ipcMain.emit("notifyfinished",null,id)
 
                 log.write("INFO",`Animation for ID ${id} finished - closing notification window...`)

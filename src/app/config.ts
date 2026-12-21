@@ -313,6 +313,9 @@ export const sanconfig = {
                     "windows",
                     "gfwl"
                 ],
+                icue: false,
+                icuenowtracking: true,
+                icueprofiles: { main: "SAN_Normal", rare: "SAN_Rare", plat: "SAN_100" },
                 webhooks: false,
                 webhookmain: true,
                 webhooksemi: true,
