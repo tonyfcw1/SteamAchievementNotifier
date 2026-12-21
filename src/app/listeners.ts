@@ -1022,7 +1022,7 @@ export const listeners = {
                 return
             }
 
-            if (!iswebview && wantsScreenshot(config.store,notify)) webhookQueue.start(notify.id,config.get("ssdelay"))
+            if (!iswebview && wantsScreenshot(config.store,notify)) webhookQueue.start(notify.id)
 
             if (!notify.istestnotification && config.get("exportachdata")) {
                 const achdata = path.join(sanhelper.appdata,"achdata.json")
@@ -1499,6 +1499,7 @@ export const listeners = {
             
             syncpauseshortcut()
 
+            webhookQueue.beginCapture(notify.id)
             ipcMain.emit(`${notify.id}`) // Sends event to `createsswin()` to build screenshot for `notify.id`
             
             const { statwinunlockonly, statwinunlockonlydisplaytime, statwinunlockonlysync } = config.store

@@ -33,7 +33,10 @@ test("out-of-order captures, early results, cleanup, timeout and late events", t
     t.mock.timers.enable({ apis: ["setTimeout"] })
     const queue = new WebhookQueue(() => {})
     const sent = []
-    for (let id = 1; id <= 6; id++) queue.start(id,id === 5 ? 2 : 0)
+    for (let id = 1; id <= 6; id++) {
+        queue.start(id)
+        queue.beginCapture(id)
+    }
     queue.finish(2,"two")
     queue.finish(2)
     for (let id = 1; id <= 5; id++) queue.request(id,file => sent.push([id,file]))
@@ -42,12 +45,63 @@ test("out-of-order captures, early results, cleanup, timeout and late events", t
     queue.finish(1)
     queue.finish(4)
     queue.finish(6,"expired")
-    t.mock.timers.tick(6999)
+    t.mock.timers.tick(29999)
+    queue.beginCapture(5) // A duplicate ready event must not extend the deadline.
     assert.deepEqual(sent,[[2,"two"],[3,"three"],[1,"one"],[4,undefined]])
     t.mock.timers.tick(1)
     queue.finish(5,"late")
     queue.request(6,file => sent.push([6,file]))
     assert.deepEqual(sent.slice(4),[[5,undefined],[6,undefined]])
+})
+
+test("two rare unlocks and 100% retain their own screenshots through the notification backlog", t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] })
+    const queue = new WebhookQueue(() => {})
+    const sent = []
+    const unlock = id => {
+        queue.start(id)
+        queue.request(id,file => sent.push([id,file]))
+    }
+    // Relative seconds from the Yakuza 4 log: unlock 0/1/3, display 0/16/33, save 6/20/36.
+    unlock(1)
+    queue.beginCapture(1)
+    t.mock.timers.tick(1000)
+    unlock(2)
+    t.mock.timers.tick(2000)
+    unlock(3)
+    t.mock.timers.tick(3000)
+    assert.deepEqual(sent,[])
+    queue.finish(1,"rare-a.png")
+    t.mock.timers.tick(10000)
+    queue.beginCapture(2)
+    t.mock.timers.tick(4000)
+    queue.finish(2,"rare-b.png")
+    t.mock.timers.tick(13000)
+    assert.deepEqual(sent,[[1,"rare-a.png"],[2,"rare-b.png"]])
+    queue.beginCapture(3)
+    t.mock.timers.tick(3000)
+    queue.finish(3,"100.png")
+    t.mock.timers.tick(600000)
+    assert.deepEqual(sent,[[1,"rare-a.png"],[2,"rare-b.png"],[3,"100.png"]])
+})
+
+test("early failures send immediately and abandoned jobs fall back once", t => {
+    t.mock.timers.enable({ apis: ["setTimeout"] })
+    const queue = new WebhookQueue(() => {})
+    const sent = []
+    for (const id of [1,2]) {
+        queue.start(id)
+        queue.request(id,file => sent.push([id,file]))
+    }
+    queue.finish(1)
+    queue.beginCapture(1)
+    t.mock.timers.tick(599999)
+    assert.deepEqual(sent,[[1,undefined]])
+    t.mock.timers.tick(1)
+    queue.beginCapture(2)
+    queue.finish(2,"late.png")
+    t.mock.timers.tick(30000)
+    assert.deepEqual(sent,[[1,undefined],[2,undefined]])
 })
 
 test("local multipart uploads and fallback",async t => {
