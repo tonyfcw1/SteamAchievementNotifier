@@ -1,4 +1,5 @@
 import { app, ipcMain, BrowserWindow, Tray, Menu, nativeImage, dialog, Notification, screen, globalShortcut, BrowserWindowConstructorOptions, NotificationConstructorOptions, clipboard } from "electron"
+import { superviseSteam } from "./steamSupervisor"
 import path from "path"
 import fs from "fs"
 import Store from "electron-store"
@@ -201,6 +202,7 @@ export const listeners = {
             const active = (raui && ra.gamename) ? ra : (!!steam.gamename || steam.achnum === 0 ? steam : ra)
             updatetray(tray!,active.gamename,active.achnum)
             
+            log.write("INFO",`[SteamWatch] sending display game=${active.gamename ?? "idle"}`)
             win.webContents.send("gamedisplay",{ gamename: active.gamename, achnum: active.achnum } as GameDisplayInfo)
         }
 
@@ -209,7 +211,7 @@ export const listeners = {
 
             if (!statwin) return
 
-            const workerwin = extwinsstate.stat === "ra" ? raworker : worker
+            const workerwin = extwinsstate.stat === "ra" ? raworker : supervisor.current
             workerwin && workerwin.webContents.send("stats")
         })
 
@@ -250,41 +252,9 @@ export const listeners = {
             return worker
         }
 
-        let worker: BrowserWindow | null = null
-        let workerid = 0
-        
-        ipcMain.on("createworker",() => worker = createworker(++workerid))
         ipcMain.on("worker",(event,args) => console.log(JSON.parse(args)))
-
-        const validateworker = (): Promise<string> => {
-            return new Promise<string>((resolve,reject) => {
-                if (worker) {
-                    worker.destroy()
-                    worker = null
-                    
-                    return reject(`Existing "Worker" process destroyed`)
-                }
-
-                const gameicon = path.join(sanhelper.temp,"gameicon.png")
-                fs.existsSync(gameicon) && fs.rmSync(gameicon,{ force: true })
-
-                resolve(`No running game or "Worker" processes found. Restarting "Worker" process...`)
-            })
-        }
-
-        ipcMain.on("validateworker",async () => {
-            try {
-                ipcMain.emit("appid",null,{ appid: 0 })
-
-                const msg = await validateworker()
-                log.write("INFO",msg)
-
-                ipcMain.emit("createworker")
-            } catch (err) {
-                log.write("WARN",(err as Error).message || err as Error)
-                ipcMain.emit("validateworker")
-            }
-        })
+        const supervisor = superviseSteam(win,createworker,() => appid,path.join(sanhelper.temp,"gameicon.png"),log)
+        const { currentWorker } = supervisor
 
         let raworker: BrowserWindow | null = null
         let raworkerid = 0
@@ -317,10 +287,7 @@ export const listeners = {
         // Emitted from `main.ts`
         ipcMain.on("quitforupdate",() => {
             log.write("INFO",`"quitforupdate" event recieved. Closing Worker process...`)
-            if (worker) {
-                worker.destroy()
-                worker = null
-            }
+            supervisor.stop()
         })
 
         if (!sanhelper.beta) {
@@ -360,10 +327,13 @@ export const listeners = {
             return appid
         }
 
-        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => appid = updategameinfo(workerinfo))
+        ipcMain.on("appid",(event,workerinfo: WorkerInfo) => {
+            if (!event || currentWorker(event)) appid = updategameinfo(workerinfo)
+        })
         ipcMain.on("gameid",(event,workerinfo: WorkerInfo) => gameid = updategameinfo(workerinfo,!sanconfig.get().store.raui))
 
         ipcMain.on("nostats",(event,workerinfo: WorkerInfo) => {
+            if (!currentWorker(event)) return
             gamedisplaystate.steam = {
                 ...gamedisplaystate.steam,
                 gamename: workerinfo.gamename || `AppID ${workerinfo.appid}`,
@@ -375,14 +345,14 @@ export const listeners = {
         
         // Update Game Display/system tray UI on `raui` option toggle
         ipcMain.on("raui",(event,value: boolean) => {
-            const workerwin = value ? raworker : worker
+            const workerwin = value ? raworker : supervisor.current
             workerwin && workerwin.webContents.send(`${value ? "game" : "app"}id`)
         })
 
         // plugins.listeners.main(win)
         
         ipcMain.on("runningappid",event => event.reply("runningappid",appid || 0))
-        ipcMain.on("workeractive",(event,value: boolean) => win.webContents.send("workeractive",value))
+        ipcMain.on("workeractive",(event,value: boolean) => currentWorker(event) && win.webContents.send("workeractive",value))
 
         ipcMain.on("showtrack",(event,gamename: string,ra?: { icon: string, gameartlibhero: string }) => {
             const config = sanconfig.get()
@@ -450,7 +420,7 @@ export const listeners = {
                 }
 
                 try {
-                    !ra && worker && worker.webContents.send("steam3id",true)
+                    !ra && supervisor.current && supervisor.current.webContents.send("steam3id",true)
 
                     const { steam3id, skipss } = ra ? { steam3id: 0, skipss: true } : await new Promise<{ steam3id: number, skipss?: boolean }>(resolve => ipcMain.once("steam3id",async (event,steam3id: number = 0,skipss?: boolean) => resolve({ steam3id, skipss })))
                     const { icon, gameartlibhero } = ra ?? await getgameartimgs({ ...gameartobj, steam3id })
@@ -823,7 +793,7 @@ export const listeners = {
                     statwin.webContents.send("statwinunlockonly",{ unlockonly: statwinunlockonly, displaytime: statwinunlockonlydisplaytime })
                 }
                 
-                const workerwin = extwinsstate.stat === "ra" ? raworker : worker
+                const workerwin = extwinsstate.stat === "ra" ? raworker : supervisor.current
                 workerwin && workerwin.webContents.send("stats",true)
             })
 
@@ -908,7 +878,7 @@ export const listeners = {
             statwin.webContents.send("stats",statsobj,translations,init)
         })
 
-        ipcMain.on("steamlang",() => statwin && worker && worker.webContents.send("steamlang"))
+        ipcMain.on("steamlang",() => statwin && supervisor.current && supervisor.current.webContents.send("steamlang"))
 
         ipcMain.on("shortcut",(event,shouldregister?: boolean) => {
             globalShortcut.unregisterAll()
@@ -1152,7 +1122,7 @@ export const listeners = {
                 } as Info)
             }
 
-            worker && worker.webContents.send("steam3id")
+            supervisor.current && supervisor.current.webContents.send("steam3id")
             if (preset !== "os" && notify.customisation.ssenabled) await screenshot.configuresrc(notify,monitorid)
 
             win.webContents.send("queue",queue)
@@ -1826,7 +1796,7 @@ export const listeners = {
         const listenersvars = {
             get appid(): number { return appid },
             get win(): BrowserWindow { return win },
-            get worker(): BrowserWindow | null { return worker },
+            get worker(): BrowserWindow | null { return supervisor.current },
             get gameartobj(): GameArtObj { return gameartobj }
         }
 
@@ -1939,8 +1909,7 @@ export const listeners = {
             if (!sanhelper.beta) return
 
             setTimeout(() => {
-                worker && worker.destroy()
-                worker = null
+                supervisor.stop()
             },1000)
 
             updatetray(tray)
@@ -1948,11 +1917,11 @@ export const listeners = {
 
         ipcMain.on("addtosteam",(event,screenshotappid: number,steam3id: number,imgpath: string) => {
             if (event) return
-            if (!worker || worker.isDestroyed() || appid !== screenshotappid) {
+            if (!supervisor.current || supervisor.current.isDestroyed() || appid !== screenshotappid) {
                 return log.write("WARN",`Unable to add media to Steam: game ${screenshotappid} is no longer active`)
             }
 
-            worker.webContents.send("addtosteam",screenshotappid,steam3id,imgpath)
+            supervisor.current.webContents.send("addtosteam",screenshotappid,steam3id,imgpath)
         })
 
         ipcMain.on("gametimerwin",(event,value: boolean) => {
@@ -1968,7 +1937,7 @@ export const listeners = {
                 const value = config.get("gametimerwinaot")
                 value && gametimerwin!.webContents.send("gametimerwinaot",value)
 
-                for (const workerwin of [worker,raworker]) {
+                for (const workerwin of [supervisor.current,raworker]) {
                     workerwin && workerwin.webContents.send("gametimer")
                 }
             })

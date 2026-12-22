@@ -987,7 +987,8 @@ ipcRenderer.on("gamedisplay",(event,gamedisplay: GameDisplayInfo) => {
     window.achnum = gamedisplay.achnum
 
     gamelbl.parentElement!.toggleAttribute("novalue",!window.gamename)
-    sanhelper.updategamelbl(window.gamename)
+    void sanhelper.updategamelbl(window.gamename).then(() =>
+        log.write("INFO",`[SteamWatch] display applied label=${gamelbl.textContent}`))
 })
 
 ipcRenderer.on("appid",async (event,workerinfo: WorkerInfo) => {

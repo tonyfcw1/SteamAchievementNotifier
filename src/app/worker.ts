@@ -9,6 +9,7 @@ import { sanachievement } from "./achievement"
 import { utils } from "./utils"
 import { sannotify } from "./notify"
 import type { init as initSteamworks } from "../../deps/steamworks.js"
+import type { SteamPulse } from "./steamWatch"
 
 declare global {
     interface Window {
@@ -61,6 +62,19 @@ ipcRenderer.send("stats",statsobj)
 
 ipcRenderer.on("gametimer",() => ipcRenderer.send("gametimer",workerinfo))
 
+// Only report progress from a real poll, never from an independent timer.
+let ticks = 0
+let lastSent = -Infinity
+let lastPhase: SteamPulse["phase"] | undefined
+const pulse = (phase: SteamPulse["phase"], observed: number, pollMs = 1000) => {
+    ticks++
+    const now = performance.now()
+    if (phase === lastPhase && now - lastSent < 2000) return
+    lastPhase = phase
+    lastSent = now
+    ipcRenderer.send("steam-pulse",{ phase, observed, pollMs, pid: process.pid, ticks } satisfies SteamPulse)
+}
+
 const startidle = () => {
     try {
         log.write("INFO","Idle loop started")
@@ -69,6 +83,7 @@ const startidle = () => {
         const timer = setInterval(() => {
             const { pollrate, noiconcache, exclusions, inclusionlist } = sanconfig.get().store
             const { appid, gamename } = sanhelper.gameinfo as AppInfo
+            pulse("idle",appid)
             
             if (!appid) {
                 for (const key of Object.keys(logged) as (keyof typeof logged)[]) {
@@ -156,6 +171,7 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
 
         for (const binfile of Object.values(binfiles)) {
             if (!fs.existsSync(binfile)) {
+                pulse("waiting-stats",appid)
                 if (!logged.binfile) {
                     log.write("INFO",`"${binfile}" not found - retrying...`)
                     logged.binfile = true
@@ -168,6 +184,7 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
             }
         }
 
+        pulse("initializing",appid)
         const mtime = {
             previous: fs.statSync(binfiles.userstats).mtimeMs,
             current: -1
@@ -207,6 +224,7 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
                         ? path.join(__root,"deps","steamworks.js")
                         : path.join(process.resourcesPath,"steamworks.js")
                     const { init }: { init: typeof initSteamworks } = require(steamworksdir)
+                    log.write("INFO",`[SteamWatch] Steamworks init appid=${appid} pid=${process.pid}`)
                     steamworks = init(appid)
                 }
 
@@ -262,6 +280,7 @@ const startsan = async (user: SteamUser,appinfo: AppInfo) => {
 
         const gameloop = async () => {
             const current = sanhelper.gameinfo.appid
+            pulse("tracking",current,pollrate)
 
             if (current !== appid) {
                 log.write("INFO",utils.game.createinfo({
