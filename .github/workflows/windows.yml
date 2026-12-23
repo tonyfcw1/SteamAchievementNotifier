@@ -1,0 +1,79 @@
+name: SAN Windows
+
+on:
+  push:
+    branches: [custom]
+    tags: ['v*.*.*-custom.*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    if: github.event.deleted != true
+    runs-on: windows-latest
+    timeout-minutes: 30
+    outputs:
+      publish: ${{ steps.version.outputs.publish }}
+      beta: ${{ steps.version.outputs.beta }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check release tag and custom history
+        id: version
+        run: node tools/windows-release.cjs check
+      - run: npm ci --no-audit --no-fund
+      - run: npm run icue:build
+      - run: npx --no-install tsc
+      - run: node --test tests/*.test.cjs
+      - run: node tools/SAN.iCUE/test.mjs
+      - run: npx --no-install electron tests/icue.electron.cjs
+      - run: npx --no-install electron tests/steamWatch.electron.cjs
+      - name: Build offline NSIS installer
+        if: steps.version.outputs.publish == 'true' || github.event_name == 'workflow_dispatch'
+        run: npx --no-install electron-builder --win=nsis --x64 --publish never --config tools/icue-installer.cjs
+      - name: Verify payload and generate SHA256SUMS
+        if: steps.version.outputs.publish == 'true' || github.event_name == 'workflow_dispatch'
+        run: node tools/windows-release.cjs prepare
+      - uses: actions/upload-artifact@v4
+        if: steps.version.outputs.publish == 'true' || github.event_name == 'workflow_dispatch'
+        with:
+          name: san-windows-x64
+          path: _release/assets/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  release:
+    needs: windows
+    if: github.event_name == 'push' && github.ref_type == 'tag' && needs.windows.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: san-windows-x64
+          path: assets
+      - name: Publish to this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BETA: ${{ needs.windows.outputs.beta }}
+        run: |
+          cd assets
+          sha256sum --check SHA256SUMS.txt
+          flags=()
+          if [[ "$BETA" == true ]]; then flags+=(--prerelease --latest=false); fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --title "SAN $GITHUB_REF_NAME" --generate-notes \
+            "${flags[@]}" *.exe SHA256SUMS.txt
