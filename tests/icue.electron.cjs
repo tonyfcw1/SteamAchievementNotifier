@@ -25,7 +25,17 @@ const waitFor = async predicate => {
 app.whenReady().then(async () => {
     win = new BrowserWindow({show:false,width:1100,height:800,webPreferences:{nodeIntegration:true,contextIsolation:false}})
     const evalUI = js => win.webContents.executeJavaScript(js)
-    let settings
+    const { IcueDll } = require("../dist/app/icueDll")
+    const { manageIcueDll } = require("../dist/app/icueManager")
+    const { dialog } = require("electron")
+    const sdk = new IcueDll(path.join(temp,"plugins","icue"))
+    const source = path.join(root,"tools","CgSDK.x64_2015.dll")
+    const real = fs.existsSync(source)
+    let selected = null
+    dialog.showOpenDialog = async () => ({canceled:!selected,filePaths:[selected]})
+    dialog.showMessageBox = async () => ({response:1})
+    let settings = {icue:false,lang:"schinese"}
+    manageIcueDll(win,sdk,bridge,{get store(){return settings},set(k,v){settings[k]=v}},console.error)
     ipcMain.on("icue:sync",async () => {
         settings = await evalUI("window.values")
         bridge.sync(settings,true)
@@ -37,14 +47,41 @@ app.whenReady().then(async () => {
         'window.init=()=>require('+script+').initIcueSettings(document,{get:(k,d)=>structuredClone(values[k]??d),set:(k,v)=>values[k]=v});'+
         'window.q=s=>document.querySelector("#icue-panel "+s);init()')
     assert.equal(await evalUI('getComputedStyle(q("#icue-options")).display'),"none")
+    const settled = () => waitFor(()=>evalUI('!q("#icue-select").disabled'))
+    const choose = async file => {
+        selected = file
+        await evalUI('q("#icue-select").click()')
+        await settled()
+    }
+    await settled()
+    assert.equal(await evalUI('q("#icue").disabled'),true)
+    await choose(null)
+    assert.equal(await sdk.state(),"missing")
+    const bad = path.join(temp,"bad.dll")
+    fs.writeFileSync(bad,Buffer.alloc(220880))
+    await choose(bad)
+    assert.equal(await sdk.state(),"missing")
+    assert.equal(await evalUI('q("#icue-sdk span").hasAttribute("data-error")'),true)
+    if (real) {
+        await choose(source)
+        assert.equal(await sdk.state(),"ready")
+        await choose(bad)
+        assert.equal(await sdk.state(),"ready")
+    } else {
+        console.log("No optional SDK fixture, simulating verified state for playback")
+        sdk.state = async () => "ready"
+        await choose(null)
+    }
     await evalUI('q("#icue").click()')
     await waitFor(()=>evalUI('q("datalist").options.length===4'))
     assert.deepEqual(await evalUI('Array.from(document.querySelectorAll("#icue-options [data-tier]"),x=>x.value)'),["SAN_Normal","SAN_Rare","SAN_100"])
     assert.equal(await evalUI('q("#icuenowtracking").checked'),true)
     assert.equal(await evalUI('q("#icuenowtracking").click();init();q("#icuenowtracking").checked'),false)
+    await settled()
     await evalUI('q("#icuenowtracking").click()')
     await evalUI('q("[data-tier=main]").value="White";q("[data-tier=main]").dispatchEvent(new Event("change"));init()')
     await waitFor(()=>settings.icueprofiles.main==="White")
+    await settled()
     const stopA = bridge.play(settings,"semi",3)
     const stopB = bridge.play(settings,"set",3)
     stopA()
@@ -70,6 +107,19 @@ app.whenReady().then(async () => {
     await evalUI('q("#icue").click()')
     await waitFor(()=>!settings.icue && events.filter(e=>e.message==="RELEASE").length===5)
     assert.ok(events.some(e=>e.message==="OFF SAN_Rare"))
+    if (real) {
+        await evalUI('q("#icue").click()')
+        await waitFor(()=>settings.icue)
+        await choose(source)
+        assert.equal(await sdk.state(),"ready")
+        await evalUI('q("#icue-remove").click()')
+        await settled()
+        assert.equal(await sdk.state(),"missing")
+        assert.equal(settings.icue,false)
+        assert.equal(await evalUI('q("#icue").disabled'),true)
+        assert.ok(fs.existsSync(source))
+        console.log("PASS DLL import, invalid replacement, live replacement, removal")
+    }
     assert.equal(events.filter(e=>e.status==="error").length,0)
     console.log("PASS settings + IPC + child: profiles, configure, playback IDs, stop, timeout, disable")
 }).then(()=>app.quit(),error=>{console.error(error);bridge.close();app.exit(1)})

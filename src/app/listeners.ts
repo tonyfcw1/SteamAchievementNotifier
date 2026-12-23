@@ -10,6 +10,8 @@ import { language } from "./language"
 import { update } from "./update"
 import { gameart } from "./gameart"
 import { WebhookQueue, wantsScreenshot } from "./webhookQueue"
+import { manageIcueDll } from "./icueManager"
+import { IcueDll } from "./icueDll"
 import { IcueBridge } from "./icue"
 import { screenshot } from "./screenshots"
 import { audio } from "./audio"
@@ -60,6 +62,7 @@ export const listeners = {
 
         fs.writeFileSync(path.join(logsdir,"sanhelperworker.log"),"")
 
+        const sdk = new IcueDll(path.join(app.getPath("userData"),"plugins","icue"))
         const icue = process.platform === "win32" ? new IcueBridge(
             path.join(app.isPackaged ? path.join(process.resourcesPath,"icue") : path.join(__root,"tools","SAN.iCUE","bin","portable"),"SAN.iCUE.exe"),
             message => {
@@ -67,10 +70,10 @@ export const listeners = {
                     log.write("WARN","[iCUE] " + JSON.stringify(message))
                 if (!win.isDestroyed() && ["profiles","error","playing","skipped"].includes(message.status))
                     win.webContents.send("icue:status",message)
-            }
+            }, ["--dll",sdk.file]
         ) : undefined
         if (icue) {
-            icue.sync(sanconfig.get().store)
+            manageIcueDll(win,sdk,icue,sanconfig.get(),msg => log.write("WARN","[iCUE] " + msg))
             ipcMain.on("icue:sync",event => {
                 if (event.sender === win.webContents) icue.sync(sanconfig.get().store,true)
             })

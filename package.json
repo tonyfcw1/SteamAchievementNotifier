@@ -11,7 +11,7 @@
         "icue:build": "dotnet publish tools/SAN.iCUE -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o tools/SAN.iCUE/bin/portable",
         "icue:preview": "npm run icue:build && tsc && electron-builder --win --dir --x64 --publish never --config.directories.output=_release/icue-preview",
         "icue:installer": "npm run icue:build && tsc && electron-builder --win=nsis --x64 --publish never --config tools/icue-installer.cjs",
-        "win": "npx tsc --build --clean && npx tsc && electron-builder --win=nsis --x64",
+        "win": "npm run icue:build && npx tsc --build --clean && npx tsc && electron-builder --win=nsis --x64",
         "win:beta": "npx tsc --build --clean && npx tsc && electron-builder --win=nsis --x64 --config beta.json",
         "linux": "npx tsc --build --clean && npx tsc && electron-builder --linux",
         "linux:beta": "npx tsc --build --clean && npx tsc && electron-builder --linux --config beta.json",

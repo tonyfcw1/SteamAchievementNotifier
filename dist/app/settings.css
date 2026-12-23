@@ -167,6 +167,24 @@ dialog[menu] .contentwrapper > .wrapper#contentcontainer {
     min-width: 0;
 }
 
+#icue-sdk {
+    margin: 0.4rem 0;
+    font-size: 0.65rem;
+    overflow-wrap: anywhere;
+}
+#icue-sdk button {
+    margin: 0.35rem 0.35rem 0 0;
+    padding: 0.3rem 0.6rem;
+    border-radius: 0.3rem;
+    background: var(--mediumgrey);
+    color: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+#icue-sdk button:hover { outline: 1px solid var(--primary); }
+#icue-sdk button[hidden] { display: none; }
+#icue-sdk span[data-error] { color: #ffb685; }
+
 #icue-panel label {
     display: grid;
     grid-template-columns: 1fr auto;
