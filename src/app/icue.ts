@@ -9,6 +9,7 @@ type Message = { status: string, available?: string[] | null, message?: string, 
 // One process per enabled SAN session. Only the helper calls the Game SDK.
 export class IcueBridge {
     private child?: ChildProcessWithoutNullStreams
+    private closing = Promise.resolve()
     private sequence = 0
     private mapping = ""
 
@@ -21,7 +22,10 @@ export class IcueBridge {
         child.stdin.write(JSON.stringify(data) + "\n")
     }
 
+    available = true
+
     sync(settings: Settings, list = false) {
+        if (!this.available) return
         if (!settings.icue) return this.close()
         if (!this.child) {
             if (!fs.existsSync(this.exe)) {
@@ -76,11 +80,22 @@ export class IcueBridge {
         }
     }
 
-    close() {
+    close(): Promise<void> {
         const child = this.child
         this.child = undefined
         this.mapping = ""
         // EOF releases the active effect and control, including when SAN exits.
-        child?.stdin.end()
+        if (child) {
+            const exited = new Promise<void>(resolve => {
+                const timer = setTimeout(() => child.kill(),3000)
+                child.once("close",() => {
+                    clearTimeout(timer)
+                    resolve()
+                })
+            })
+            this.closing = Promise.all([this.closing,exited]).then(() => {})
+            child.stdin.end()
+        }
+        return this.closing
     }
 }

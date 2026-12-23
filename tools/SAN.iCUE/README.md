@@ -1,6 +1,12 @@
-# SAN.iCUE 第二阶段 · Windows x64
+# SAN.iCUE · Windows x64
 
-C# 子进程直接调用 Game SDK，不启动 Open CUE Service、不监听端口。独立包已含 .NET 运行时。SAN 的界面和自动启动接入留在第三阶段。
+C# 子进程直接调用 Game SDK，不启动 Open CUE Service、不监听端口。独立包已含 .NET 运行时。Windows 安装包包含助手，不包含 Corsair 的 DLL。
+
+## SAN 设置
+
+在 Corsair iCUE 区域点“选择 DLL”，导入自行合法取得的可信 CgSDK.x64_2015.dll。旧版用户升级前请先保留自己的原文件。当前支持 3.0.165.0（SHA-256 为 FFE5F7961EC0770D505283DE21ABAC0BC3D4B6442E6BDC7192DF710E25E6FE10）。通过校验后，SAN 将副本存放在 Electron 用户数据目录的 plugins/icue 下。启用灯效后助手通过 --dll 使用该副本。文件验证成功不代表设备已连接。
+
+更换时会停止正在播放的灯效并重启已启用的助手。校验失败不会覆盖已有副本。关闭开关保留副本，“移除副本”同时关闭功能。升级支持版本时需同步更新 icueDll.ts 和 GameSdk.cs 的校验值。
 
 ## 三档试灯
 

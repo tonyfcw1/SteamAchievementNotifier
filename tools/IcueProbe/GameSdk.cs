@@ -51,6 +51,13 @@ sealed class GameSdk : IDisposable
             !Library.Equals(Path.GetFileName(path), StringComparison.OrdinalIgnoreCase))
             throw new ArgumentException($"Supply an existing trusted absolute path to {Library}.");
 
+#if SAN_ICUE
+        // Hold a read lock through Load so the validated file cannot be replaced.
+        using var file = File.OpenRead(path);
+        if (Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file)) !=
+            "FFE5F7961EC0770D505283DE21ABAC0BC3D4B6442E6BDC7192DF710E25E6FE10")
+            throw new InvalidDataException("Unsupported Game SDK. Expected CgSDK.x64_2015.dll 3.0.165.0.");
+#endif
         var handle = NativeLibrary.Load(path);
         try
         {
